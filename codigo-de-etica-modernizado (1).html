@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Proposta de revisão editorial do Código de Ética e Conduta da Vita Ambiental.">
+  <title>Código de Ética e Conduta | Vita Ambiental</title>
+  <style>
+    :root {
+      --ink: #123b50;
+      --muted: #526d7a;
+      --blue: #0f9abc;
+      --ice: #e8f5f8;
+      --paper: #f7fafb;
+      --line: #d9e8ed;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+    }
+
+    a {
+      color: var(--blue);
+      text-underline-offset: .2em;
+    }
+
+    .page {
+      width: min(900px, calc(100% - 2rem));
+      margin: 2rem auto;
+      padding: clamp(1.5rem, 5vw, 4rem);
+      border: 1px solid var(--line);
+      border-radius: 1.25rem;
+      background: #fff;
+      box-shadow: 0 1.25rem 3.5rem rgb(20 54 44 / 8%);
+    }
+
+    .draft-notice {
+      margin: -1rem -1rem 2rem;
+      padding: .8rem 1rem;
+      border: 1px solid #b9dce6;
+      border-radius: .75rem;
+      background: #edf7fa;
+      color: #155d75;
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      margin-bottom: 3rem;
+      font-weight: 800;
+      letter-spacing: -.03em;
+    }
+
+    .brand img {
+      width: 3rem;
+      height: 3rem;
+      object-fit: contain;
+    }
+
+    .eyebrow {
+      margin: 0 0 .7rem;
+      color: var(--blue);
+      font-size: .75rem;
+      font-weight: 850;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3 {
+      color: var(--ink);
+      letter-spacing: -.035em;
+      line-height: 1.2;
+    }
+
+    h1 {
+      max-width: 16ch;
+      margin: 0 0 1rem;
+      font-size: clamp(2.4rem, 7vw, 4rem);
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      font-size: clamp(1.45rem, 3.3vw, 2rem);
+    }
+
+    h3 {
+      margin: 1.5rem 0 .5rem;
+      font-size: 1.08rem;
+    }
+
+    p,
+    li {
+      color: var(--muted);
+    }
+
+    .intro {
+      max-width: 50rem;
+      margin-bottom: 2.5rem;
+      font-size: 1.08rem;
+    }
+
+    .contents,
+    .values,
+    .editorial-note {
+      padding: 1.4rem;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: var(--paper);
+    }
+
+    .contents {
+      margin: 2rem 0 3rem;
+    }
+
+    .contents h2 {
+      font-size: 1.2rem;
+    }
+
+    .contents ol {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .4rem 1.5rem;
+      margin: 0;
+      padding-left: 1.3rem;
+    }
+
+    .contents a {
+      color: var(--ink);
+      font-size: .93rem;
+      text-decoration: none;
+    }
+
+    .contents a:hover {
+      color: var(--blue);
+      text-decoration: underline;
+    }
+
+    .values {
+      margin: 1.5rem 0 3rem;
+      background: var(--ice);
+    }
+
+    .value-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .value-list li {
+      padding: .45rem .75rem;
+      border: 1px solid #c5e1e9;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--ink);
+      font-size: .9rem;
+      font-weight: 750;
+    }
+
+    .code-section {
+      padding: 2rem 0;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 1rem;
+    }
+
+    .section-number {
+      display: inline-block;
+      margin-bottom: .8rem;
+      color: var(--blue);
+      font-size: .78rem;
+      font-weight: 850;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .closing {
+      padding: 1.4rem;
+      border-left: 4px solid var(--blue);
+      border-radius: 0 .8rem .8rem 0;
+      background: var(--ice);
+    }
+
+    .closing p:last-child {
+      margin-bottom: 0;
+    }
+
+    .editorial-note {
+      margin-top: 3rem;
+      border-color: #b9dce6;
+      background: #edf7fa;
+    }
+
+    .reporting-channel {
+      margin: 2rem 0;
+      padding: 1.4rem;
+      border: 1px solid #b9dce6;
+      border-radius: 1rem;
+      background: var(--ice);
+    }
+
+    .reporting-channel h2 {
+      margin-bottom: .6rem;
+      font-size: 1.3rem;
+    }
+
+    .reporting-channel p {
+      margin-bottom: .9rem;
+    }
+
+    .reporting-channel a {
+      display: inline-flex;
+      min-height: 2.8rem;
+      align-items: center;
+      padding: .65rem 1rem;
+      border-radius: .65rem;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    .editorial-note h2 {
+      font-size: 1.25rem;
+    }
+
+    .editorial-note p,
+    .editorial-note li {
+      color: #155d75;
+    }
+
+    .footer {
+      margin-top: 2rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    @media (max-width: 600px) {
+      .page {
+        width: min(100% - 1rem, 900px);
+        margin: .5rem auto;
+        padding: 1.25rem;
+        border-radius: .9rem;
+      }
+
+      .draft-notice {
+        margin: 0 0 1.5rem;
+      }
+
+      .brand {
+        margin-bottom: 2rem;
+      }
+
+      .contents ol {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      :root {
+        color: #111;
+        background: #fff;
+      }
+
+      body {
+        background: #fff;
+      }
+
+      .page {
+        width: auto;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      .draft-notice {
+        margin: 0 0 1.5rem;
+      }
+
+      .code-section,
+      .contents,
+      .values,
+      .editorial-note {
+        break-inside: avoid;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <p class="draft-notice">PROPOSTA DE REVISÃO — valide o conteúdo com a direção e a assessoria jurídica antes de aprovar ou publicar.</p>
+
+    <div class="brand">
+      <img src="https://vitaambientalengenharia.com.br/wp-content/uploads/2025/12/vitaFundo-Claro-Vazada.svg#662" alt="">
+      <span>Vita Ambiental</span>
+    </div>
+
+    <header>
+      <p class="eyebrow">Integridade · Respeito · Responsabilidade</p>
+      <h1>Código de Ética e Conduta</h1>
+      <p class="intro">Este Código reúne os princípios e as orientações de conduta da Vita Ambiental. Sua proposta é apoiar decisões responsáveis e relações de confiança no ambiente de trabalho e nas atividades da empresa.</p>
+    </header>
+
+    <nav class="contents" aria-label="Sumário">
+      <h2>Neste documento</h2>
+      <ol>
+        <li><a href="#introducao">Propósito e aplicação</a></li>
+        <li><a href="#trabalho">Ética no local de trabalho</a></li>
+        <li><a href="#ativos">Proteção dos ativos</a></li>
+        <li><a href="#postura">Postura profissional</a></li>
+        <li><a href="#legal">Conformidade legal</a></li>
+        <li><a href="#confidencialidade">Confidencialidade</a></li>
+        <li><a href="#integridade">Integridade financeira, fiscal e contábil</a></li>
+        <li><a href="#poder-publico">Relacionamento com o Poder Público</a></li>
+        <li><a href="#encerramento">Disposições finais</a></li>
+        <li><a href="#canal">Canal de Denúncia</a></li>
+      </ol>
+    </nav>
+
+    <section class="code-section" id="introducao">
+      <span class="section-number">01 · Propósito e aplicação</span>
+      <h2>Nosso propósito e nossos valores</h2>
+      <p>A Vita Ambiental tem como propósito proporcionar inovação e eficiência aos sistemas de saneamento no Brasil.</p>
+      <p>Este Código aplica-se a todas as pessoas que fazem parte da empresa e serve de referência para as relações com clientes, fornecedores, parceiros, órgãos governamentais e demais partes interessadas.</p>
+      <div class="values">
+        <h3>Valores da Vita Ambiental</h3>
+        <ul class="value-list">
+          <li>Confiança</li>
+          <li>Respeito</li>
+          <li>Inovação</li>
+          <li>Performance</li>
+          <li>Responsabilidade</li>
+        </ul>
+      </div>
+      <p>O Código busca orientar a conduta profissional, promover relações respeitosas e um bom ambiente de trabalho, fortalecer práticas éticas e contribuir para relações duradouras com os clientes.</p>
+    </section>
+
+    <section class="code-section" id="trabalho">
+      <span class="section-number">02 · Relações de trabalho</span>
+      <h2>Ética no local de trabalho</h2>
+      <p>As relações de trabalho devem se basear em confiança, respeito, responsabilidade, honestidade, prudência, transparência e imparcialidade. A discriminação não é aceita.</p>
+      <p>Todos devem contribuir para um ambiente livre de constrangimento, assédio moral ou sexual e de restrições indevidas. A dignidade humana deve ser respeitada dentro e fora da empresa.</p>
+      <p>A Vita Ambiental não admite trabalho compulsório, trabalho infantil nem qualquer forma de exploração que viole a dignidade humana.</p>
+    </section>
+
+    <section class="code-section" id="ativos">
+      <span class="section-number">03 · Recursos e patrimônio</span>
+      <h2>Proteção dos ativos</h2>
+      <p>Os ativos da empresa incluem recursos físicos, como móveis, instalações e equipamentos; ativos intelectuais, como softwares, metodologias e processos; e ativos intangíveis, como identidade corporativa, imagem e reputação.</p>
+      <p>Profissionais e parceiros devem zelar pelos ativos e utilizá-los somente para as atividades autorizadas. É vedada sua apropriação ou utilização para benefício próprio. A remoção ou o uso não autorizado de ativos pode constituir ato ilícito.</p>
+    </section>
+
+    <section class="code-section" id="postura">
+      <span class="section-number">04 · Conduta profissional</span>
+      <h2>Postura</h2>
+      <p>Não é permitido consumir bebidas alcoólicas ou drogas ilegais, nem trabalhar sob seus efeitos, no ambiente de trabalho ou em serviço pela empresa. Também não é permitido fumar nos ambientes internos da Vita Ambiental ou nas dependências dos clientes.</p>
+      <p>Espera-se que cada profissional cuide de sua apresentação no ambiente corporativo, execute suas atividades com dedicação, trate todas as pessoas com educação e respeito e respeite a diversidade.</p>
+      <p>Esse respeito inclui diferenças de raça, gênero, religião, opinião política, orientação sexual, idade, estado civil e deficiência ou necessidades específicas.</p>
+    </section>
+
+    <section class="code-section" id="legal">
+      <span class="section-number">05 · Leis e requisitos</span>
+      <h2>Conformidade legal</h2>
+      <p>As pessoas que atuam pela Vita Ambiental devem conhecer e cumprir a legislação aplicável às suas atividades, respeitando os limites de sua função.</p>
+      <p>Isso inclui regras de licitações e contratos públicos ou privados, segurança do trabalho e outros requisitos legais e éticos, inclusive aqueles estabelecidos por clientes e parceiros.</p>
+    </section>
+
+    <section class="code-section" id="confidencialidade">
+      <span class="section-number">06 · Informação</span>
+      <h2>Confidencialidade</h2>
+      <p>Informações da Vita Ambiental, de seus parceiros, clientes e fornecedores não devem ser divulgadas, transferidas ou publicadas sem o conhecimento e a autorização prévios das partes envolvidas.</p>
+      <p>As pessoas envolvidas devem conhecer os compromissos de confidencialidade aplicáveis às suas atividades.</p>
+    </section>
+
+    <section class="code-section" id="integridade">
+      <span class="section-number">07 · Registros e controles</span>
+      <h2>Integridade financeira, fiscal e contábil</h2>
+      <p>A Vita Ambiental deve cumprir a legislação financeira, fiscal e contábil aplicável e observar os requisitos contratuais acordados com fornecedores, clientes e parceiros.</p>
+      <p>As movimentações e informações contábeis devem ser documentadas e divulgadas conforme os requisitos legais aplicáveis.</p>
+    </section>
+
+    <section class="code-section" id="poder-publico">
+      <span class="section-number">08 · Relações institucionais</span>
+      <h2>Relacionamento com o Poder Público</h2>
+      <p>Nas atividades que envolvam órgãos públicos ou empresas de economia mista, devem ser observados os princípios de legalidade e probidade, assim como os requisitos legais e contratuais aplicáveis.</p>
+    </section>
+
+    <section class="code-section" id="encerramento">
+      <span class="section-number">09 · Manutenção do Código</span>
+      <h2>Disposições finais</h2>
+      <div class="closing">
+        <p>Este Código deve ser conhecido pelas pessoas que colaboram com a Vita Ambiental e servir de referência nas relações com clientes e parceiros.</p>
+        <p>A direção poderá revisar o documento quando identificar essa necessidade ou receber sugestões de melhoria. A versão aprovada deve ser divulgada pelos canais definidos pela empresa.</p>
+      </div>
+    </section>
+
+    <section class="reporting-channel" id="canal" aria-labelledby="reporting-title">
+      <h2 id="reporting-title">Canal de Denúncia</h2>
+      <p>A Vita Ambiental disponibiliza um canal para o registro de denúncias. Para acessar a plataforma e consultar as orientações de uso, utilize o link oficial abaixo.</p>
+      <a href="https://www.contatoseguro.com.br/vita-ambiental" target="_blank" rel="noopener noreferrer">Acessar o Canal de Denúncia ↗</a>
+    </section>
+
+    <aside class="editorial-note">
+      <h2>Pontos recomendados para avaliação na próxima revisão</h2>
+      <p>Os tópicos abaixo não foram adicionados como regras: devem ser avaliados e aprovados pela direção e pela assessoria jurídica antes de integrarem o Código.</p>
+      <ul>
+        <li>Como buscar orientação ou comunicar uma preocupação, incluindo responsáveis, canais e tratamento das comunicações.</li>
+        <li>Regras sobre conflitos de interesses, brindes, hospitalidades e prevenção à corrupção.</li>
+        <li>Proteção de dados, segurança da informação e uso de recursos digitais.</li>
+        <li>Consequências por violações, proteção contra retaliação e responsabilidades de apuração.</li>
+        <li>Responsáveis pela aprovação, versão, data de vigência, treinamento e periodicidade de revisão.</li>
+      </ul>
+    </aside>
+
+    <footer class="footer">
+      <p>Versão de trabalho baseada no Código de Ética enviado pela Vita Ambiental. A redação foi reorganizada e revisada; esta proposta ainda não substitui o documento aprovado pela empresa.</p>
+    </footer>
+  </main>
+</body>
+</html>

@@ -17,6 +17,7 @@ Site institucional estático, feito em HTML, CSS e JavaScript, como uma nova pre
 - Animação vetorial na entrada com o logotipo original, movimento da água e mensagem interativa.
 - Formulário que prepara uma mensagem e abre o WhatsApp para a pessoa revisar e enviar.
 - Links para os canais institucionais e para os artigos usados como fontes.
+- Vídeo de obras de água e esgoto em Sud Mennucci, com controles de reprodução.
 - Revelação progressiva de seções e contagem animada dos indicadores publicados.
 - Validação, feedback e proteção básica contra preenchimento automático em formulários.
 - Metadados sociais, dados estruturados e arquivos básicos para indexação e segurança HTTP.

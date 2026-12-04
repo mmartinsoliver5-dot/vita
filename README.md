@@ -35,4 +35,4 @@ Abra `index.html` diretamente em um navegador ou sirva a pasta em um servidor es
 python3 -m http.server 8000
 ```
 
-Depois, acesse `http://localhost:8000`. O GitHub Actions publica o conteúdo da raiz no GitHub Pages quando há um push para `main`. O endereço do projeto é `https://mmartinsoliver5-dot.github.io/vita/`. Os links dos artigos são referências externas, não dependências para carregar a página.
+Depois, acesse `https://mmartinsoliver5-dot.github.io/vita/`. O GitHub Actions publica o conteúdo da raiz no GitHub Pages quando há um push para `main`. O endereço do projeto é `https://mmartinsoliver5-dot.github.io/vita/`. Os links dos artigos são referências externas, não dependências para carregar a página.

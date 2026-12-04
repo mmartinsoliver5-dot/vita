@@ -1,4 +1,3 @@
-[README (4).md](https://github.com/user-attachments/files/35867033/README.4.md)
 # Vita Ambiental — novo site independente
 
 Site institucional estático, feito em HTML, CSS e JavaScript, como uma nova presença digital separada do WordPress atual. Não depende de tema, plugins ou serviços de conteúdo do site antigo. O logotipo e as cores azul e branca foram preservados.

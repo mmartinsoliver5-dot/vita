@@ -5,7 +5,7 @@ Site institucional estático, feito em HTML, CSS e JavaScript, como uma nova pre
 ## Arquivos
 
 - `index.html` — página inicial responsiva e interativa.
-- `assets/` — logotipo, favicon e imagens locais usadas pelo site.
+- Imagens `.jpg` e `.png` na raiz do repositório.
 - `codigo-de-etica-modernizado.html` — proposta editorial do Código de Ética, ainda sujeita à aprovação da empresa e da assessoria jurídica.
 - `wordpress-social-area.html` — material auxiliar com blocos sociais traduzidos; não é necessário para executar o novo site.
 
@@ -35,4 +35,4 @@ Abra `index.html` diretamente em um navegador ou sirva a pasta em um servidor es
 python3 -m http.server 8000
 ```
 
-Depois, acesse `http://localhost:8000`. Para publicar, escolha hospedagem estática e configure o domínio separadamente. As imagens e o logotipo estão no repositório; os links dos artigos são referências externas, não dependências para carregar a página.
+Depois, acesse `http://localhost:8000`. O GitHub Actions publica o conteúdo da raiz no GitHub Pages quando há um push para `main`. O endereço do projeto é `https://mmartinsoliver5-dot.github.io/vita/`. Os links dos artigos são referências externas, não dependências para carregar a página.

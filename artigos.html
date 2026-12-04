@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b50">
+  <meta name="description" content="Artigos institucionais da Vita Ambiental sobre engenharia, saneamento, hidrômetros inteligentes e recursos hídricos.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Artigos sobre engenharia e saneamento | Vita Ambiental">
+  <meta property="og:description" content="Publicações sobre performance, hidrômetros inteligentes, infraestrutura e preservação dos recursos hídricos.">
+  <meta property="og:image" content="assets/free/water-infrastructure.jpg">
+  <title>Artigos | Vita Ambiental</title>
+  <style>
+    :root {
+      --ink: #123b50;
+      --blue: #0f9abc;
+      --ice: #eef7f9;
+      --paper: #f7fafb;
+      --line: #d9e8ed;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    a { color: inherit; }
+    .container { width: min(1120px, calc(100% - 2.5rem)); margin-inline: auto; }
+    .header { border-bottom: 1px solid var(--line); background: rgb(247 250 248 / 96%); }
+    .header-inner { display: flex; min-height: 78px; align-items: center; justify-content: space-between; }
+    .brand img { display: block; width: 150px; height: 66px; object-fit: contain; object-position: left center; }
+    .back { padding: .7rem 1rem; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); font-weight: 750; text-decoration: none; }
+    .back:hover { border-color: var(--blue); color: var(--blue); }
+    .hero { padding: 70px 0 44px; background: linear-gradient(135deg, #eef7f9, #fff); }
+    .eyebrow { margin: 0 0 12px; color: var(--blue); font-size: .78rem; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { max-width: 680px; margin: 0; font-size: clamp(2.4rem, 5vw, 4.2rem); letter-spacing: -.055em; line-height: 1.02; }
+    .lead { max-width: 700px; margin: 18px 0 0; color: #4b6876; font-size: 1.05rem; }
+    .articles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; padding: 40px 0 70px; }
+    .article-card { overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+    .article-card img { display: block; width: 100%; height: 210px; object-fit: cover; }
+    .article-content { padding: 22px; }
+    .article-card small { color: var(--blue); font-weight: 800; }
+    .article-card h2 { margin: 8px 0 8px; font-size: 1.18rem; }
+    .article-card p { min-height: 66px; margin: 0 0 12px; color: #4b6876; font-size: .92rem; }
+    .article-card .article-status { color: var(--blue); font-weight: 800; }
+    .article-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .share-button { padding: .55rem .75rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-size: .78rem; font-weight: 800; cursor: pointer; }
+    .share-button:hover, .share-button:focus-visible { border-color: var(--blue); color: var(--blue); }
+    .article-card { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+    .article-card:hover { transform: translateY(-4px); border-color: #a8d6e1; box-shadow: 0 1.25rem 3rem rgb(20 54 44 / 9%); }
+    .footer { padding: 22px 0; background: #103449; color: rgb(255 255 255 / 75%); }
+    @media (max-width: 700px) {
+      .container { width: min(100% - 1.5rem, 520px); }
+      .header-inner { min-height: 68px; }
+      .brand img { width: 125px; height: 58px; }
+      .hero { padding: 48px 0 34px; }
+      .articles { grid-template-columns: 1fr; }
+      .article-card img { height: 180px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="./artigos.html" aria-label="Vita Ambiental, artigos"><img src="assets/vita-logo.svg" alt="Vita Ambiental"></a>
+      <a class="back" href="./index.html">← Voltar ao site</a>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Conteúdo Vita</p>
+        <h1>Artigos sobre engenharia e saneamento</h1>
+        <p class="lead">Conheça publicações sobre performance, hidrômetros inteligentes, infraestrutura e preservação dos recursos hídricos.</p>
+      </div>
+    </section>
+    <section class="container articles" aria-label="Lista de artigos">
+      <article class="article-card" id="hidrometria">
+        <img src="assets/free/water-infrastructure.jpg" alt="Infraestrutura de abastecimento de água">
+        <div class="article-content">
+          <small>TECNOLOGIA · SABESP</small>
+          <h2>Hidrômetros inteligentes e medição remota</h2>
+          <p>Após testes da tecnologia, hidrômetros inteligentes passaram a ser instalados em grandes clientes da Grande São Paulo. Os equipamentos permitem leitura remota e diária, com sensores que registram o volume consumido e enviam os dados ao sistema da concessionária. A iniciativa foi apresentada pela Sabesp como parte da modernização da medição de água e do uso da internet das coisas na operação.</p>
+          <div class="article-actions"><span class="article-status">Conteúdo institucional</span><button class="share-button" type="button" data-share-title="Hidrômetros inteligentes e medição remota">Compartilhar</button></div>
+        </div>
+      </article>
+      <article class="article-card" id="abastecimento">
+        <img src="assets/free/water-treatment.jpg" alt="Sistema de tratamento de água">
+        <div class="article-content">
+          <small>INFRAESTRUTURA · SABESP</small>
+          <h2>Modernização do abastecimento no Jardim Ângela</h2>
+          <p>Uma matéria publicada pela Vita aborda obras de ampliação e modernização do abastecimento realizadas pela Sabesp em bairros da Zona Sul de São Paulo. O investimento anunciado foi destinado à implantação de novas redes, melhorias em reservação e reforço da infraestrutura. A estimativa divulgada à época indicava benefício para cerca de 380 mil moradores em nove bairros, incluindo Jardim Ângela e Jardim Capela.</p>
+          <div class="article-actions"><span class="article-status">Conteúdo institucional</span><button class="share-button" type="button" data-share-title="Modernização do abastecimento no Jardim Ângela">Compartilhar</button></div>
+        </div>
+      </article>
+      <article class="article-card" id="rio-pinheiros">
+        <img src="assets/free/rio-pinheiros.jpg" alt="Rio Pinheiros e a Marginal Pinheiros">
+        <div class="article-content">
+          <small>MEIO AMBIENTE · SANEAMENTO</small>
+          <h2>Novo Rio Pinheiros e o córrego Ponte Baixa</h2>
+          <p>O programa Novo Rio Pinheiros reúne ações para melhorar a qualidade dos cursos d’água da região metropolitana. Na bacia do córrego Ponte Baixa, a matéria destaca melhorias de infraestrutura, coleta de esgoto e encaminhamento do volume coletado para tratamento. Os trabalhos envolveram bairros da Zona Sul e pretendiam reduzir a descarga de poluentes em afluentes do Rio Pinheiros.</p>
+          <div class="article-actions"><span class="article-status">Conteúdo institucional</span><button class="share-button" type="button" data-share-title="Novo Rio Pinheiros e o córrego Ponte Baixa">Compartilhar</button></div>
+        </div>
+      </article>
+      <article class="article-card" id="performance">
+        <img src="assets/free/water-infrastructure.jpg" alt="Infraestrutura urbana de saneamento">
+        <div class="article-content">
+          <small>PERFORMANCE · GESTÃO</small>
+          <h2>Contratos por desempenho no saneamento</h2>
+          <p>Contratos por performance estruturam a implantação e definem indicadores para medir reduções de perdas, regularização de ligações e resultados operacionais. A remuneração pode ser vinculada às metas alcançadas após a fase de apuração. No setor Jardim São Luiz, uma matéria da Vita descreve um contrato com implantação, pré-operação, avaliação de desempenho e remuneração fixa, com resultados apresentados em relação à meta inicial.</p>
+          <div class="article-actions"><span class="article-status">Conteúdo institucional</span><button class="share-button" type="button" data-share-title="Contratos por desempenho no saneamento">Compartilhar</button></div>
+        </div>
+      </article>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container">Vita Ambiental · Engenharia com eficiência e impacto positivo.</div>
+  </footer>
+  <script>
+    document.querySelectorAll(".share-button").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const card = button.closest(".article-card");
+        const shareUrl = new URL(window.location.href);
+        shareUrl.hash = card.id;
+        const shareData = { title: button.dataset.shareTitle, url: shareUrl.toString() };
+        if (navigator.share) {
+          try {
+            await navigator.share(shareData);
+            return;
+          } catch (error) {
+            if (error.name === "AbortError") return;
+          }
+        }
+        if (navigator.clipboard) {
+          await navigator.clipboard.writeText(shareUrl.toString());
+          button.textContent = "Link copiado";
+          window.setTimeout(() => { button.textContent = "Compartilhar"; }, 1800);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

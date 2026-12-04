@@ -1,0 +1,2822 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Engenharia para reduzir perdas de água e melhorar a eficiência energética em sistemas de saneamento.">
+  <meta name="theme-color" content="#123b50">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:title" content="Vita Ambiental | Engenharia para saneamento">
+  <meta property="og:description" content="Engenharia para reduzir perdas de água, melhorar a eficiência energética e apoiar sistemas de saneamento.">
+  <meta property="og:image" content="assets/hero-wallpaper.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Vita Ambiental | Engenharia para saneamento">
+  <meta name="twitter:description" content="Engenharia para reduzir perdas de água, melhorar a eficiência energética e apoiar sistemas de saneamento.">
+  <meta name="twitter:image" content="assets/hero-wallpaper.png">
+  <link rel="preload" href="assets/vita-logo.svg" as="image" type="image/svg+xml">
+  <link rel="icon" href="assets/vita-favicon.png">
+  <title>Vita Ambiental | Engenharia para um futuro mais eficiente</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Vita Ambiental Engenharia",
+    "description": "Engenharia voltada a sistemas de saneamento, eficiência energética e uso sustentável da água.",
+    "logo": "assets/vita-logo.svg",
+    "telephone": "+55-11-2384-5064",
+    "email": "administrativo@vitaengenharia.com.br",
+    "sameAs": [
+      "https://www.linkedin.com/company/102211627/",
+      "https://www.instagram.com/vita.ambiental/"
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #123b50;
+      --ink-soft: #4b6876;
+      --blue: #0f9abc;
+      --cyan-light: #b4e8ef;
+      --ice: #e8f5f8;
+      --paper: #f7fafb;
+      --white: #fff;
+      --line: #d9e8ed;
+      --radius: 1.25rem;
+      --shadow: 0 1.25rem 3.5rem rgb(20 54 44 / 9%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    body.is-loading {
+      overflow: hidden;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .65s cubic-bezier(.16, 1, .3, 1), transform .65s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stat strong {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .vita-preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      min-height: 100vh;
+      min-height: 100dvh;
+      place-items: center;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgb(247 250 251 / 92%), rgb(232 245 248 / 88%)),
+        url("assets/article-ponte-baixa.png") center 58% / cover no-repeat;
+      transition: opacity .65s cubic-bezier(.4, 0, .2, 1), visibility .65s;
+    }
+
+    .vita-preloader.is-leaving {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .vita-preloader__content {
+      display: flex;
+      width: min(100% - 2rem, 34rem);
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .vita-preloader__logo {
+      display: block;
+      width: min(17rem, 64vw);
+      height: auto;
+      opacity: 0;
+      animation: preloader-logo-in .8s cubic-bezier(.16, 1, .3, 1) .12s both;
+    }
+
+    .vita-preloader__water {
+      display: block;
+      width: min(27rem, 88vw);
+      height: auto;
+      margin-top: .25rem;
+    }
+
+    .vita-preloader__drop {
+      fill: var(--blue);
+      opacity: 0;
+      transform-box: view-box;
+      animation: preloader-drop-fall 1s cubic-bezier(.45, 0, .8, .55) var(--drop-delay) both;
+    }
+
+    .vita-preloader__ripple {
+      fill: none;
+      stroke: var(--blue);
+      stroke-width: 2;
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: preloader-ripple .85s ease-out var(--ripple-delay) both;
+    }
+
+    .vita-preloader__surface {
+      fill: none;
+      stroke: rgb(15 154 188 / 38%);
+      stroke-dasharray: 10 18;
+      stroke-linecap: round;
+      stroke-width: 2;
+      animation: water-flow 12s linear infinite;
+    }
+
+    .vita-preloader__message {
+      max-width: 28rem;
+      margin: .45rem 0 0;
+      color: var(--ink);
+      font-size: clamp(1rem, 3.4vw, 1.3rem);
+      font-weight: 750;
+      line-height: 1.4;
+      opacity: 0;
+      transform: translateY(8px);
+      animation: preloader-message-in .65s ease 2.65s both;
+    }
+
+    .vita-preloader__progress {
+      width: min(12rem, 48vw);
+      height: 3px;
+      margin-top: 1.1rem;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgb(18 59 80 / 12%);
+    }
+
+    .vita-preloader__progress::after {
+      display: block;
+      width: 42%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--blue), #53a86a);
+      content: "";
+      animation: preloader-progress 1.2s cubic-bezier(.4, 0, .2, 1) infinite;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    select:focus-visible {
+      outline: 3px solid #e6a845;
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -4rem;
+      left: 1rem;
+      z-index: 20;
+      padding: .7rem 1rem;
+      border-radius: .5rem;
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      clip-path: inset(50%);
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid rgb(220 229 221 / 80%);
+      background: rgb(247 248 244 / 94%);
+      backdrop-filter: blur(14px);
+    }
+
+    .header-inner {
+      display: flex;
+      min-height: 78px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .7rem;
+      color: var(--ink);
+      font-size: 1.06rem;
+      font-weight: 800;
+      letter-spacing: -.04em;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brand-logo {
+      display: block;
+      width: 2.6rem;
+      height: 2.6rem;
+      object-fit: contain;
+    }
+
+    .site-header .brand-logo {
+      width: 8.8rem;
+      height: 4.2rem;
+      object-fit: contain;
+      object-position: left center;
+      animation: logo-arrive .9s cubic-bezier(.16, 1, .3, 1) .12s both;
+    }
+
+    .site-header .brand > span {
+      display: none;
+    }
+
+    .nav-wrap,
+    .main-nav,
+    .header-actions {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-wrap {
+      gap: 1.6rem;
+    }
+
+    .main-nav {
+      gap: 1.35rem;
+    }
+
+    .main-nav a {
+      color: var(--ink-soft);
+      font-size: .9rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .main-nav a:hover {
+      color: var(--blue);
+    }
+
+    .header-actions {
+      gap: .8rem;
+    }
+
+    .language-select {
+      max-width: 7rem;
+      padding: .55rem 1.8rem .55rem .65rem;
+      border: 1px solid var(--line);
+      border-radius: .65rem;
+      background: var(--white);
+      color: var(--ink);
+      font: inherit;
+      font-size: .82rem;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 2.75rem;
+      height: 2.75rem;
+      border: 1px solid var(--line);
+      border-radius: .7rem;
+      background: var(--white);
+      color: var(--ink);
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    .search-toggle {
+      width: 2.5rem;
+      height: 2.5rem;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .search-toggle svg {
+      width: 1.35rem;
+      height: 1.35rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+    }
+
+    .search-panel {
+      position: fixed;
+      z-index: 30;
+      inset: 78px 0 auto;
+      display: none;
+      padding: 1.15rem 0;
+      border-bottom: 1px solid var(--line);
+      background: rgb(247 250 248 / 98%);
+      box-shadow: 0 1rem 2rem rgb(20 54 44 / 10%);
+    }
+
+    .search-panel.is-open {
+      display: block;
+    }
+
+    .search-panel-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: .7rem;
+    }
+
+    .search-panel input {
+      min-height: 3rem;
+      padding: .7rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: .75rem;
+      background: var(--white);
+      color: var(--ink);
+      font: inherit;
+    }
+
+    .search-results {
+      display: none;
+      margin-top: .7rem;
+      padding: .6rem;
+      border: 1px solid var(--line);
+      border-radius: .75rem;
+      background: var(--white);
+    }
+
+    .search-results.is-open {
+      display: grid;
+    }
+
+    .search-results a {
+      padding: .65rem .75rem;
+      border-radius: .5rem;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .search-results a:hover {
+      background: var(--ice);
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 3rem;
+      align-items: center;
+      justify-content: center;
+      gap: .55rem;
+      padding: .75rem 1.15rem;
+      border: 1px solid transparent;
+      border-radius: .75rem;
+      background: var(--blue);
+      color: var(--white);
+      font-size: .93rem;
+      font-weight: 750;
+      text-decoration: none;
+      transition: transform .18s ease, background .18s ease;
+    }
+
+    .button:hover {
+      background: #087c9d;
+      transform: translateY(-2px);
+    }
+
+    .button--light {
+      border-color: rgb(255 255 255 / 28%);
+      background: transparent;
+      color: var(--white);
+    }
+
+    .button--light:hover {
+      background: rgb(255 255 255 / 12%);
+    }
+
+    .button--outline {
+      border-color: var(--line);
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    .button--outline:hover {
+      border-color: var(--blue);
+      background: var(--white);
+      color: var(--blue);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 420px;
+      padding: 56px 0 96px;
+      background: url("assets/article-ponte-baixa.png") center 58% / cover no-repeat;
+      color: var(--white);
+    }
+
+    .hero-video-frame {
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      overflow: hidden;
+      background: var(--ink);
+    }
+
+    .hero-video-frame video {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: max(100%, 177.78vh);
+      height: max(100%, 56.25vw);
+      transform: translate(-50%, -50%);
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      background: linear-gradient(90deg, rgb(247 250 248 / 92%) 0%, rgb(247 250 248 / 83%) 31%, rgb(247 250 248 / 24%) 58%, rgb(247 250 248 / 12%) 100%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-water-motion {
+      position: absolute;
+      z-index: 2;
+      inset: 18% 0 92px 42%;
+      overflow: hidden;
+      opacity: .8;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    .hero-water-motion svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-water-motion path {
+      fill: none;
+      stroke: rgb(180 232 239 / 78%);
+      stroke-dasharray: 9 30;
+      stroke-linecap: round;
+      stroke-width: 2;
+      vector-effect: non-scaling-stroke;
+      animation: water-flow 18s linear infinite;
+    }
+
+    .hero-water-motion path:nth-of-type(2) {
+      opacity: .65;
+      stroke-dasharray: 24 42;
+      animation-duration: 24s;
+      animation-direction: reverse;
+    }
+
+    .hero-water-motion path:nth-of-type(3) {
+      opacity: .42;
+      stroke-dasharray: 4 22;
+      animation-duration: 13s;
+    }
+
+    .hero-water-motion .hero-ripple {
+      fill: none;
+      opacity: 0;
+      stroke: var(--cyan-light);
+      stroke-dasharray: none;
+      stroke-width: 2;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: none;
+    }
+
+    .hero-water-motion.is-rippling .hero-ripple {
+      animation: water-ripple 1.5s ease-out both;
+    }
+
+    .hero-water-motion.is-rippling .hero-ripple:last-of-type {
+      animation-delay: .18s;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 3;
+      display: block;
+      min-height: 268px;
+    }
+
+    .hero-copy-wrap {
+      max-width: 590px;
+      color: var(--ink);
+    }
+
+    .hero-water-trigger {
+      position: absolute;
+      z-index: 3;
+      right: clamp(1.25rem, 8vw, 8rem);
+      bottom: 112px;
+      display: grid;
+      width: 3.25rem;
+      height: 3.25rem;
+      place-items: center;
+      border: 1px solid rgb(255 255 255 / 82%);
+      border-radius: 50%;
+      background: rgb(18 59 80 / 86%);
+      box-shadow: 0 8px 24px rgb(18 59 80 / 24%);
+      color: var(--white);
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .hero-water-trigger:hover {
+      transform: translateY(-2px) scale(1.04);
+      background: var(--blue);
+    }
+
+    .hero-water-trigger svg {
+      width: 1.55rem;
+      height: 1.55rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-width: 1.8;
+    }
+
+    .hero-water-trigger:focus-visible {
+      outline: 3px solid #e6a845;
+      outline-offset: 4px;
+    }
+
+    .hero-water-message {
+      max-width: 35rem;
+      max-height: 0;
+      margin: 0;
+      overflow: hidden;
+      color: #174f72;
+      font-size: 1rem;
+      font-weight: 750;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: max-height .4s ease, margin-top .4s ease, opacity .3s ease, transform .3s ease;
+    }
+
+    .hero-water-message.is-visible {
+      max-height: 5rem;
+      margin-top: .9rem;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      margin: 0 0 1.2rem;
+      color: #5d7b89;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 1.5rem;
+      height: 2px;
+      background: currentColor;
+      content: "";
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 11.5ch;
+      margin-bottom: 12px;
+      color: #174f72;
+      font-size: clamp(3rem, 4vw, 4.2rem);
+      letter-spacing: -.055em;
+      line-height: 1.03;
+    }
+
+    h1 .hero-accent {
+      color: #53a86a;
+    }
+
+    .hero-copy {
+      max-width: 34rem;
+      margin-bottom: 22px;
+      color: #375d70;
+      font-size: 1.02rem;
+      line-height: 1.35;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+    }
+
+    .hero .button {
+      min-height: 48px;
+      border-radius: 999px;
+      background: #174f72;
+    }
+
+    .hero .button:hover {
+      background: #0f9abc;
+    }
+
+    .hero .button.button--outline {
+      border-color: var(--line);
+      background: rgb(255 255 255 / 92%);
+      color: var(--ink);
+    }
+
+    .hero .button.button--outline:hover {
+      border-color: var(--blue);
+      background: var(--white);
+      color: var(--blue);
+    }
+
+    .hero-features {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 4;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      min-height: 92px;
+      background: rgb(18 70 96 / 96%);
+      color: var(--white);
+    }
+
+    .hero-feature {
+      display: flex;
+      min-width: 0;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 12px 18px;
+      border-right: 1px solid rgb(255 255 255 / 16%);
+      font-size: .82rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .hero-feature:last-child {
+      border-right: 0;
+    }
+
+    .hero-feature svg {
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      stroke: currentColor;
+    }
+
+    .hero-image {
+      display: none;
+    }
+
+    .hero-image::after {
+      position: absolute;
+      inset: 30% 0 0;
+      background: linear-gradient(transparent, rgb(8 35 54 / 62%));
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-image img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 340px;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero-note {
+      position: absolute;
+      z-index: 1;
+      right: 1.2rem;
+      bottom: 1.2rem;
+      left: 1.2rem;
+      color: var(--white);
+      font-size: .92rem;
+      font-weight: 700;
+    }
+
+    @keyframes water-flow {
+      to {
+        stroke-dashoffset: -312;
+      }
+    }
+
+    @keyframes water-ripple {
+      0% {
+        opacity: .78;
+        transform: scale(.3);
+      }
+
+      100% {
+        opacity: 0;
+        transform: scale(5.8);
+      }
+    }
+
+    @keyframes logo-arrive {
+      from {
+        opacity: 0;
+        transform: translateY(-7px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes preloader-logo-in {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(.96);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes preloader-drop-fall {
+      0% {
+        opacity: 0;
+        transform: translateY(0);
+      }
+
+      18%,
+      68% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateY(50%);
+      }
+    }
+
+    @keyframes preloader-ripple {
+      0% {
+        opacity: .7;
+        transform: scale(.2);
+      }
+
+      100% {
+        opacity: 0;
+        transform: scale(4.5);
+      }
+    }
+
+    @keyframes preloader-message-in {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes preloader-progress {
+      0% {
+        transform: translateX(-110%);
+      }
+
+      100% {
+        transform: translateX(350%);
+      }
+    }
+
+    .stats {
+      position: relative;
+      z-index: 2;
+      margin-top: -1.6rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 1.1rem 1.1rem 0 0;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .stat {
+      padding: 1.5rem clamp(1.1rem, 4vw, 2.5rem);
+    }
+
+    .stat + .stat {
+      border-left: 1px solid var(--line);
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--blue);
+      font-size: clamp(1.7rem, 3.5vw, 2.55rem);
+      letter-spacing: -.055em;
+      line-height: 1.15;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: .35rem;
+      color: var(--ink-soft);
+      font-size: .93rem;
+    }
+
+    .stats-note {
+      margin: .8rem 0 0;
+      color: var(--ink-soft);
+      font-size: .78rem;
+      text-align: right;
+    }
+
+    .showcase-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+
+    .showcase-card {
+      min-height: 130px;
+      overflow: hidden;
+      border-radius: 1rem;
+      background: #eef4f6;
+    }
+
+    .showcase-card--image {
+      position: relative;
+      background:
+        linear-gradient(90deg, rgb(237 246 248 / 96%) 0%, rgb(237 246 248 / 85%) 42%, rgb(237 246 248 / 8%) 100%),
+        url("assets/article-ponte-baixa.png") right center / cover no-repeat;
+    }
+
+    .showcase-card--green {
+      background:
+        linear-gradient(90deg, rgb(241 249 244 / 98%) 0%, rgb(241 249 244 / 86%) 55%, rgb(241 249 244 / 20%) 100%),
+        url("assets/free/environment.jpg") right center / cover no-repeat;
+    }
+
+    .showcase-card--blue {
+      background: linear-gradient(125deg, #4e89a3, #2d6e91);
+      color: var(--white);
+    }
+
+    .showcase-card-inner {
+      max-width: 55%;
+      padding: 1.35rem 1.2rem;
+    }
+
+    .showcase-card h3 {
+      margin-bottom: .35rem;
+      font-size: 1.05rem;
+      line-height: 1.2;
+    }
+
+    .showcase-card p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: .78rem;
+      line-height: 1.35;
+    }
+
+    .showcase-card--blue p {
+      color: rgb(255 255 255 / 82%);
+    }
+
+    .showcase-card a {
+      display: inline-block;
+      margin-top: .55rem;
+      color: #087d9e;
+      font-size: .78rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .section {
+      padding: clamp(4.5rem, 8vw, 7rem) 0;
+    }
+
+    .section-heading {
+      max-width: 47rem;
+      margin-bottom: 2.4rem;
+    }
+
+    .section-heading .eyebrow {
+      color: var(--blue);
+    }
+
+    .section-heading h2 {
+      margin-bottom: .9rem;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      letter-spacing: -.055em;
+      line-height: 1.12;
+    }
+
+    .section-heading p {
+      max-width: 42rem;
+      margin-bottom: 0;
+      color: var(--ink-soft);
+      font-size: 1.05rem;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .service-card {
+      min-height: 14rem;
+      padding: 1.5rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: #a8d6e1;
+      box-shadow: var(--shadow);
+    }
+
+    .service-icon {
+      display: grid;
+      width: 2.8rem;
+      aspect-ratio: 1;
+      margin-bottom: 1rem;
+      place-items: center;
+      border-radius: .9rem;
+      background: var(--ice);
+      color: var(--blue);
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+    }
+
+    .service-card h3 {
+      margin-bottom: .55rem;
+      font-size: 1.08rem;
+      letter-spacing: -.02em;
+    }
+
+    .service-card p {
+      margin-bottom: 0;
+      color: var(--ink-soft);
+      font-size: .93rem;
+    }
+
+    .cases {
+      background: #eef7f9;
+    }
+
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .case-card {
+      padding: clamp(1.3rem, 3vw, 2rem);
+      border: 1px solid #d2e5eb;
+      border-radius: var(--radius);
+      background: var(--white);
+    }
+
+    .case-image {
+      overflow: hidden;
+      margin-bottom: 1.1rem;
+      border-radius: .85rem;
+      background: #e8f5f8;
+    }
+
+    .case-image img {
+      display: block;
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+    }
+
+    .case-card--featured {
+      border-color: #a8d6e1;
+      box-shadow: var(--shadow);
+    }
+
+    .case-tag {
+      display: inline-flex;
+      margin-bottom: .9rem;
+      padding: .3rem .6rem;
+      border-radius: 999px;
+      background: var(--ice);
+      color: var(--blue);
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+    }
+
+    .case-card h3 {
+      margin-bottom: .55rem;
+      font-size: 1.2rem;
+      letter-spacing: -.025em;
+    }
+
+    .case-card p {
+      margin-bottom: .8rem;
+      color: var(--ink-soft);
+    }
+
+    .case-source {
+      color: var(--blue);
+      font-size: .9rem;
+      font-weight: 750;
+      text-underline-offset: .2em;
+    }
+
+    .case-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .55rem;
+      margin: 0 0 1.25rem;
+    }
+
+    .case-filter {
+      min-height: 2.65rem;
+      padding: .55rem .9rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--ink-soft);
+      font: inherit;
+      font-size: .85rem;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .case-filter:hover,
+    .case-filter[aria-pressed="true"] {
+      border-color: var(--blue);
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    .case-details {
+      margin-top: 1rem;
+      padding-top: .8rem;
+      border-top: 1px solid var(--line);
+      color: var(--ink-soft);
+      font-size: .9rem;
+    }
+
+    .case-details summary {
+      color: var(--blue);
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .case-details p {
+      margin: .7rem 0 0;
+      font-size: .88rem;
+    }
+
+    .transparency-note {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-top: 1rem;
+      padding: 1.15rem 1.3rem;
+      border: 1px solid #d2e5eb;
+      border-radius: 1rem;
+      color: var(--ink-soft);
+      font-size: .9rem;
+    }
+
+    .transparency-note p {
+      margin: 0;
+    }
+
+    .transparency-note a {
+      flex-shrink: 0;
+      color: var(--blue);
+      font-weight: 750;
+      text-underline-offset: .2em;
+    }
+
+    .about {
+      background: #edf6f8;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      align-items: start;
+      gap: clamp(2rem, 6vw, 6rem);
+    }
+
+    .about-aside {
+      position: sticky;
+      top: 7rem;
+      padding: 1.5rem;
+      border: 1px solid #d2e5eb;
+      border-radius: var(--radius);
+      background: rgb(255 255 255 / 68%);
+    }
+
+    .about-aside strong {
+      display: block;
+      margin-bottom: .65rem;
+      color: var(--blue);
+      font-size: 1.05rem;
+    }
+
+    .about-aside p {
+      margin-bottom: 0;
+      color: var(--ink-soft);
+      font-size: .95rem;
+    }
+
+    .about-aside strong:not(:first-child) {
+      margin-top: 1.2rem;
+    }
+
+    .brand-values {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+      margin: 1rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .brand-values li {
+      padding: .35rem .55rem;
+      border: 1px solid #c5e1e9;
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--ink);
+      font-size: .78rem;
+      font-weight: 750;
+    }
+
+    .about-copy p {
+      color: var(--ink-soft);
+      font-size: 1.06rem;
+    }
+
+    .about-copy p:last-child {
+      margin-bottom: 0;
+    }
+
+    .performance {
+      overflow: hidden;
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .performance .section-heading p {
+      color: rgb(255 255 255 / 72%);
+    }
+
+    .performance .eyebrow {
+      color: var(--cyan-light);
+    }
+
+    .phase-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .phase-card {
+      padding: 1.5rem;
+      border: 1px solid rgb(255 255 255 / 16%);
+      border-radius: var(--radius);
+      background: rgb(255 255 255 / 6%);
+    }
+
+    .phase-number {
+      display: inline-grid;
+      width: 2.2rem;
+      aspect-ratio: 1;
+      margin-bottom: 1rem;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--cyan-light);
+      color: var(--ink);
+      font-size: .85rem;
+      font-weight: 850;
+    }
+
+    .phase-card h3 {
+      margin-bottom: .5rem;
+      font-size: 1.08rem;
+    }
+
+    .phase-card p {
+      margin-bottom: 0;
+      color: rgb(255 255 255 / 70%);
+      font-size: .92rem;
+    }
+
+    .social {
+      background: var(--white);
+    }
+
+    .social-header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .social-header .section-heading {
+      margin-bottom: 0;
+    }
+
+    .social-actions {
+      display: flex;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+      gap: .65rem;
+    }
+
+    .social-actions .button {
+      min-height: 2.7rem;
+      padding: .6rem .9rem;
+      font-size: .86rem;
+    }
+
+    .post-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .85rem;
+    }
+
+    .post-card {
+      display: flex;
+      min-height: 8rem;
+      align-items: start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.15rem;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: var(--paper);
+      color: var(--ink);
+      font-weight: 700;
+      text-decoration: none;
+      transition: border-color .18s ease, transform .18s ease;
+    }
+
+    .post-card:hover {
+      transform: translateY(-3px);
+      border-color: #9dcfdb;
+    }
+
+    .post-card small {
+      display: block;
+      margin-bottom: .45rem;
+      color: var(--blue);
+      font-size: .73rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .post-arrow {
+      color: var(--blue);
+      font-size: 1.2rem;
+    }
+
+    .contact {
+      padding: clamp(3rem, 6vw, 5rem) 0;
+      background: linear-gradient(120deg, #dff2f7, #eff8fa);
+    }
+
+    .contact-card {
+      display: grid;
+      grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+      align-items: start;
+      gap: 2rem;
+    }
+
+    .contact-card h2 {
+      max-width: 16ch;
+      margin-bottom: .65rem;
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: -.055em;
+      line-height: 1.1;
+    }
+
+    .contact-card p {
+      max-width: 39rem;
+      margin-bottom: 0;
+      color: var(--ink-soft);
+    }
+
+    .contact-links {
+      display: grid;
+      flex-shrink: 0;
+      gap: .6rem;
+    }
+
+    .contact-links a {
+      font-weight: 750;
+      text-decoration-thickness: 1px;
+      text-underline-offset: .2em;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 1rem;
+      padding: clamp(1.2rem, 3vw, 1.8rem);
+      border: 1px solid #c9e0e7;
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: 0 .8rem 2rem rgb(18 59 80 / 7%);
+    }
+
+    .contact-form h3 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .8rem;
+    }
+
+    .contact-form label {
+      display: grid;
+      gap: .35rem;
+      color: var(--ink);
+      font-size: .85rem;
+      font-weight: 750;
+    }
+
+    .contact-form input,
+    .contact-form select,
+    .contact-form textarea {
+      width: 100%;
+      min-height: 2.8rem;
+      padding: .7rem .75rem;
+      border: 1px solid var(--line);
+      border-radius: .6rem;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-size: .92rem;
+    }
+
+    .contact-form textarea {
+      min-height: 6rem;
+      resize: vertical;
+    }
+
+    .form-notice {
+      margin: -.25rem 0 0;
+      color: var(--ink-soft);
+      font-size: .78rem;
+    }
+
+    .form-status {
+      min-height: 1.35rem;
+      margin: -.35rem 0 0;
+      color: var(--ink-soft);
+      font-size: .82rem;
+      font-weight: 750;
+    }
+
+    .form-status.is-error {
+      color: #9b2c2c;
+    }
+
+    .form-status.is-success {
+      color: #27784a;
+    }
+
+    .site-footer {
+      padding: 1.5rem 0;
+      background: #103449;
+      color: rgb(255 255 255 / 72%);
+      font-size: .86rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .site-footer .brand {
+      color: var(--white);
+    }
+
+    .site-footer .brand-logo {
+      width: 2rem;
+      height: 2rem;
+    }
+
+    @media (max-width: 900px) {
+      .header-inner {
+        min-height: 70px;
+      }
+
+      .site-header .brand-logo {
+        width: 7.2rem;
+        height: 3.6rem;
+      }
+
+      .menu-toggle {
+        display: inline-grid;
+        place-items: center;
+      }
+
+      .nav-wrap {
+        position: absolute;
+        top: calc(100% + 1px);
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        padding: 1rem 1.25rem 1.25rem;
+        border-bottom: 1px solid var(--line);
+        background: var(--paper);
+      }
+
+      .nav-wrap.is-open {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .main-nav {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0;
+      }
+
+      .main-nav a {
+        padding: .8rem .3rem;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .header-actions {
+        justify-content: space-between;
+        padding-top: .6rem;
+      }
+
+      .header-actions .button {
+        flex: 1;
+      }
+
+      .hero-grid {
+        min-height: 310px;
+      }
+
+      .hero-water-motion {
+        left: 34%;
+      }
+
+      .hero-image,
+      .hero-image img {
+        min-height: 280px;
+      }
+
+      .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .case-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .post-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .social-header {
+        align-items: start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        width: min(100% - 1.5rem, 520px);
+      }
+
+      .hero {
+        min-height: 670px;
+        padding: 42px 0 180px;
+        background-position: 62% center;
+      }
+
+      .hero::before {
+        background: linear-gradient(90deg, rgb(247 250 248 / 92%) 0%, rgb(247 250 248 / 82%) 70%, rgb(247 250 248 / 30%) 100%);
+      }
+
+      .hero-grid {
+        min-height: 440px;
+      }
+
+      h1 {
+        font-size: clamp(2.35rem, 11vw, 3.2rem);
+      }
+
+      .hero-copy {
+        max-width: 28rem;
+        font-size: .92rem;
+      }
+
+      .hero-feature {
+        padding: 8px 10px;
+        font-size: .72rem;
+      }
+
+      .hero-feature svg {
+        width: 30px;
+        height: 30px;
+        flex-basis: 30px;
+      }
+
+      .hero-image,
+      .hero-image img {
+        min-height: 220px;
+      }
+
+      .hero-note {
+        right: 1rem;
+        bottom: 1rem;
+        left: 1rem;
+      }
+
+      .hero {
+        min-height: 600px;
+        background-position: 58% center;
+      }
+
+      .hero-water-motion {
+        inset: 30% 0 148px 14%;
+        opacity: .46;
+      }
+
+      .hero-water-trigger {
+        right: 1.1rem;
+        bottom: 164px;
+      }
+
+      .hero-features {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero-feature {
+        min-height: 74px;
+      }
+
+      .showcase-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stat + .stat {
+        border-top: 1px solid var(--line);
+        border-left: 0;
+      }
+
+      .service-grid,
+      .phase-grid,
+      .post-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .transparency-note {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .service-card {
+        min-height: auto;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-aside {
+        position: static;
+      }
+
+      .contact-card {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .footer-inner {
+        align-items: start;
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+
+      .vita-preloader {
+        transition-duration: .01ms;
+      }
+
+      .vita-preloader__logo,
+      .vita-preloader__message {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+
+      .vita-preloader__drop,
+      .vita-preloader__ripple {
+        animation: none;
+        opacity: 0;
+      }
+
+      .vita-preloader__surface {
+        animation: none;
+      }
+
+      .vita-preloader__progress::after {
+        animation: none;
+        width: 100%;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      .site-header .brand-logo,
+      .hero-water-motion path,
+      .hero-water-motion.is-rippling .hero-ripple {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="is-loading">
+  <noscript>
+    <style>
+      .vita-preloader { display: none !important; }
+      body.is-loading { overflow: auto; }
+    </style>
+  </noscript>
+  <div class="vita-preloader" role="status" aria-label="Carregando o site Vita Ambiental">
+    <div class="vita-preloader__content">
+      <img class="vita-preloader__logo" src="assets/vita-logo.svg" alt="Vita Ambiental Engenharia">
+      <svg class="vita-preloader__water" viewBox="0 0 360 170" aria-hidden="true">
+        <path class="vita-preloader__surface" d="M18 139c38-9 58 8 96 0s58-7 96 0 62 8 132 0"></path>
+        <path class="vita-preloader__surface" d="M42 151c32-5 47 5 78 0s49-5 80 0 49 5 116 0" opacity=".55"></path>
+        <path class="vita-preloader__drop" style="--drop-delay:.95s" d="M91 10c-5 10-13 20-13 28a13 13 0 0 0 26 0c0-8-8-18-13-28Z"></path>
+        <path class="vita-preloader__drop" style="--drop-delay:1.25s" d="M180 10c-5 10-13 20-13 28a13 13 0 0 0 26 0c0-8-8-18-13-28Z"></path>
+        <path class="vita-preloader__drop" style="--drop-delay:1.55s" d="M269 10c-5 10-13 20-13 28a13 13 0 0 0 26 0c0-8-8-18-13-28Z"></path>
+        <ellipse class="vita-preloader__ripple" style="--ripple-delay:1.95s" cx="91" cy="139" rx="8" ry="3"></ellipse>
+        <ellipse class="vita-preloader__ripple" style="--ripple-delay:2.25s" cx="180" cy="139" rx="8" ry="3"></ellipse>
+        <ellipse class="vita-preloader__ripple" style="--ripple-delay:2.55s" cx="269" cy="139" rx="8" ry="3"></ellipse>
+      </svg>
+      <p class="vita-preloader__message">Cada gota importa. Cuidar da água é cuidar do futuro.</p>
+      <div class="vita-preloader__progress" aria-hidden="true"></div>
+    </div>
+  </div>
+  <a class="skip-link" href="#conteudo" data-i18n="skip">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./artigos.html" aria-label="Vita Ambiental, abrir artigos">
+        <img class="brand-logo" src="assets/vita-logo.svg" alt="Vita Ambiental Engenharia">
+        <span>Vita Ambiental</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu">
+        <span aria-hidden="true">☰</span>
+      </button>
+      <div class="nav-wrap" id="site-nav">
+        <nav class="main-nav" aria-label="Navegação principal">
+          <a href="./index.html" data-i18n="navHome">Início</a>
+          <a href="#solucoes" data-i18n="navServices">Soluções</a>
+          <a href="#cases" data-i18n="navCases">Projetos</a>
+          <a href="#sobre" data-i18n="navAbout">Sobre</a>
+          <a href="#performance" data-i18n="navPerformance">Performance</a>
+          <a href="#redes" data-i18n="navNews">Atualizações</a>
+        </nav>
+        <div class="header-actions">
+          <label class="sr-only" for="language" data-i18n="languageLabel">Idioma</label>
+          <select class="language-select" id="language" aria-label="Idioma">
+            <option value="pt">PT Português</option>
+            <option value="en">EN English</option>
+            <option value="es">ES Español</option>
+            <option value="fr">FR Français</option>
+            <option value="it">IT Italiano</option>
+          </select>
+          <a class="button" href="#contato" data-i18n="navContact">Fale conosco</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero reveal" aria-labelledby="hero-title">
+      <div class="hero-video-frame" aria-hidden="true">
+        <video
+          class="hero-video"
+          src="assets/hero-video.mp4"
+          autoplay
+          muted
+          loop
+          playsinline
+          tabindex="-1"
+          preload="metadata">
+        </video>
+      </div>
+      <div class="hero-water-motion" aria-hidden="true">
+        <svg viewBox="0 0 1200 260" preserveAspectRatio="none">
+          <path d="M0 155C150 130 225 169 360 147S590 132 720 151 1010 165 1200 137"></path>
+          <path d="M0 194C145 169 245 207 390 184S625 171 770 192 1035 207 1200 180"></path>
+          <path d="M0 225C190 202 292 237 462 215S747 202 900 221 1080 232 1200 214"></path>
+          <circle class="hero-ripple" cx="900" cy="145" r="10"></circle>
+          <circle class="hero-ripple" cx="900" cy="145" r="10"></circle>
+        </svg>
+      </div>
+      <div class="container hero-grid">
+        <div class="hero-copy-wrap">
+          <p class="eyebrow" data-i18n="heroEyebrow">Engenharia · Saneamento · Tecnologia</p>
+          <h1 id="hero-title" data-i18n="heroTitleFull">Engenharia que transforma a gestão da água e gera impacto positivo.</h1>
+          <p class="hero-copy" data-i18n="heroCopy">Soluções para eficiência operacional, redução de perdas e impacto social positivo.</p>
+          <div class="hero-actions">
+            <a class="button" href="#contato"><span data-i18n="heroCta">Conheça nossas soluções</span><span aria-hidden="true">→</span></a>
+            <a class="button button--outline" href="#solucoes" data-i18n="waterServices">Conheça os serviços da Vita</a>
+          </div>
+          <p class="hero-water-message" id="water-message" data-i18n="waterMessage" aria-live="polite" aria-hidden="true">Cada gota importa. Cuidar da água é cuidar do futuro.</p>
+        </div>
+        <div class="hero-image">
+          <img src="assets/hero-wallpaper.png" alt="" fetchpriority="high">
+          <div class="hero-note" data-i18n="heroNote">Impacto social positivo por meio de soluções de saneamento.</div>
+        </div>
+      </div>
+      <button class="hero-water-trigger" type="button" aria-label="Revelar mensagem e animar a água" aria-expanded="false" aria-controls="water-message">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 4C13 9 8 14 8 20a8 8 0 0 0 16 0c0-6-5-11-8-16Z"></path>
+          <path d="M12 21c.5 2 1.8 3.2 4 3.7"></path>
+        </svg>
+        <span class="sr-only" data-i18n="waterReveal">Revelar mensagem e animar a água</span>
+      </button>
+      <div class="hero-features" aria-label="Áreas de atuação">
+        <div class="hero-feature">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 5C20 12 12 20 12 30a12 12 0 0 0 24 0C36 20 28 12 24 5Z" stroke-width="2"/><path d="M17 31c1 5 4 7 8 7" stroke-width="2"/></svg>
+          <span data-i18n="featureLoss">Redução de perdas de água</span>
+        </div>
+        <div class="hero-feature">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="9" y="9" width="30" height="30" rx="3" stroke-width="2"/><rect x="16" y="16" width="16" height="16" rx="1" stroke-width="2"/><path d="M17 9V5M31 9V5M17 39v4M31 39v4M9 17H5M9 31H5M39 17h4M39 31h4" stroke-width="2"/></svg>
+          <span data-i18n="featureIot">Tecnologia IoT e monitoramento</span>
+        </div>
+        <div class="hero-feature">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M39 8C25 10 12 18 11 31c10 5 23-1 28-23Z" stroke-width="2"/><path d="M12 40c5-13 13-21 27-32" stroke-width="2"/></svg>
+          <span data-i18n="featureSanitation">Saneamento e meio ambiente</span>
+        </div>
+        <div class="hero-feature">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M8 38V24M20 38V17M32 38V11M40 38H6" stroke-width="2"/><path d="M8 28l12-8 12-6 10-9" stroke-width="2"/><path d="M36 5h6v6" stroke-width="2"/></svg>
+          <span data-i18n="featurePerformance">Projetos de performance</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Resultados">
+      <div class="container stats-grid">
+        <div class="stat">
+          <strong data-counter="1000000" data-prefix="+" data-suffix=" milhão m³">+1 milhão m³</strong>
+          <span data-i18n="statWater">de água recuperados</span>
+        </div>
+        <div class="stat">
+          <strong data-counter="20000" data-prefix="+" data-suffix=" mil">+20 mil</strong>
+          <span data-i18n="statFamilies">famílias beneficiadas</span>
+        </div>
+        <div class="stat">
+          <strong style="color:#58a96b">♧</strong>
+          <span data-i18n="showcaseFuture">Juntos por um futuro mais sustentável.</span>
+        </div>
+      </div>
+      <p class="stats-note" data-i18n="statsNote">Indicadores divulgados pela Vita Ambiental; período de referência a confirmar.</p>
+    </section>
+
+    <div class="container showcase-cards" aria-label="Destaques">
+      <article class="showcase-card showcase-card--image">
+        <div class="showcase-card-inner">
+          <h3 data-i18n="showcaseProjectTitle">Nossos Projetos de Performance</h3>
+          <p data-i18n="showcaseProjectCopy">Resultados reais em diferentes regiões do Brasil.</p>
+          <a href="#cases" data-i18n="showcaseMore">Saiba mais →</a>
+        </div>
+      </article>
+      <article class="showcase-card showcase-card--green">
+        <div class="showcase-card-inner">
+          <h3 data-i18n="showcaseEnvironmentTitle">Compromisso com o meio ambiente</h3>
+          <p data-i18n="showcaseEnvironmentCopy">Tecnologia e inovação a serviço da sustentabilidade.</p>
+          <a href="#sobre" data-i18n="showcaseMore">Saiba mais →</a>
+        </div>
+      </article>
+      <article class="showcase-card showcase-card--blue">
+        <div class="showcase-card-inner">
+          <h3>Vita Ambiental</h3>
+          <p data-i18n="showcaseBrandCopy">Experiência e inovação para um mundo melhor.</p>
+        </div>
+      </article>
+    </div>
+
+    <section class="section cases" id="cases">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow" data-i18n="casesEyebrow">Artigos e projetos</p>
+          <h2 data-i18n="casesTitle">Informações conforme publicadas nas fontes</h2>
+          <p data-i18n="casesCopy">Resumos de artigos da Vita. Cada texto identifica as empresas citadas na fonte e não implica que a Vita tenha executado o projeto.</p>
+        </div>
+        <div class="case-filters" role="group" aria-label="Filtrar projetos">
+          <button class="case-filter" type="button" data-filter="all" aria-pressed="true" data-i18n="filterAll">Todos</button>
+          <button class="case-filter" type="button" data-filter="performance" aria-pressed="false" data-i18n="filterPerformance">Performance</button>
+          <button class="case-filter" type="button" data-filter="iot" aria-pressed="false" data-i18n="filterIot">IoT</button>
+          <button class="case-filter" type="button" data-filter="infrastructure" aria-pressed="false" data-i18n="filterInfrastructure">Infraestrutura</button>
+        </div>
+        <div class="case-grid">
+          <article class="case-card case-card--featured" data-case-category="performance">
+            <span class="case-tag" data-i18n="case1Tag">Consórcio Vitalux, Stemag e Restor · Sabesp</span>
+            <h3 data-i18n="case1Title">Jardim São Luiz: meta superada em 51%</h3>
+            <p data-i18n="case1Copy">A matéria informa que o consórcio Vitalux, Stemag e Restor venceu a licitação em 2013 para reduzir perdas e otimizar a operação do Setor Jardim São Luiz. Após a apuração, o resultado superou em 51% a meta inicial de redução do volume disponibilizado.</p>
+            <a class="case-source" href="./artigos.html#performance" data-i18n="caseSource">Ler o conteúdo sobre o projeto ↗</a>
+            <details class="case-details">
+              <summary data-i18n="caseDetails">Ver contexto do projeto</summary>
+              <p data-i18n="case1Details">Segundo o artigo, o setor tinha 164 mil ligações e atendia cerca de 650 mil pessoas em quatro bairros. O contrato durou 60 meses: 18 meses de implantação e pré-operação, seis meses de apuração da performance e, depois, remuneração fixa.</p>
+            </details>
+          </article>
+          <article class="case-card" data-case-category="performance">
+            <div class="case-image">
+              <img src="assets/free/water-treatment.jpg" alt="Sistema de tratamento e abastecimento de água" loading="lazy">
+            </div>
+            <span class="case-tag" data-i18n="case2Tag">Artigo sobre obras da Sabesp · Jardim Ângela</span>
+            <h3 data-i18n="case2Title">Modernização do abastecimento de água</h3>
+            <p data-i18n="case2Copy">A matéria relata que a Sabesp iniciou obras na região em abril de 2019, com investimento anunciado de R$ 73 milhões. À época, a conclusão era prevista para o primeiro semestre de 2020, com benefício estimado para 380 mil moradores de nove bairros.</p>
+            <a class="case-source" href="./artigos.html#abastecimento" data-i18n="case2Source">Ler o conteúdo sobre as obras da Sabesp ↗</a>
+            <details class="case-details">
+              <summary data-i18n="caseDetails">Ver contexto do projeto</summary>
+              <p data-i18n="case2Details">O artigo lista Jardim Ângela, Jardim Capela, Alto da Riviera, Parque do Lago, Jardim São Lourenço, Jardim Turquesa, Chácara Santa Maria, Vera Cruz e Jardim Aracati. A matéria não atribui a execução das obras à Vita Ambiental.</p>
+            </details>
+          </article>
+          <article class="case-card" data-case-category="iot">
+            <div class="case-image">
+              <img src="assets/free/water-infrastructure.jpg" alt="Infraestrutura moderna de saneamento" loading="lazy">
+            </div>
+            <span class="case-tag" data-i18n="case3Tag">Artigo sobre a Sabesp · IoT</span>
+            <h3 data-i18n="case3Title">Instalação de 100 mil hidrômetros inteligentes</h3>
+            <p data-i18n="case3Copy">Segundo a matéria, após testar o sistema, a Sabesp iniciou a instalação de 100 mil hidrômetros inteligentes nos maiores clientes da Grande São Paulo, com medição diária e remota do consumo.</p>
+            <details class="case-details">
+              <summary data-i18n="caseDetails">Ver contexto do projeto</summary>
+              <p data-i18n="case3Details">O artigo explica que a tecnologia IoT conecta dispositivos à internet por sensores e programas de computador. A informação publicada trata da iniciativa da Sabesp; não atribui a instalação à Vita Ambiental.</p>
+              <a class="case-source" href="./artigos.html#hidrometria" data-i18n="case3Source">Ler o conteúdo sobre a iniciativa da Sabesp ↗</a>
+            </details>
+          </article>
+          <article class="case-card" data-case-category="infrastructure">
+            <div class="case-image">
+              <img src="assets/free/rio-pinheiros.jpg" alt="Rio Pinheiros e a Marginal Pinheiros" loading="lazy">
+            </div>
+            <span class="case-tag" data-i18n="case4Tag">Artigo sobre o Novo Rio Pinheiros · Sabesp</span>
+            <h3 data-i18n="case4Title">Ações na bacia do córrego Ponte Baixa</h3>
+            <p data-i18n="case4Copy">A matéria descreve o programa Novo Rio Pinheiros e informa que a Sabesp atuava para melhorar a qualidade da água dos afluentes e encaminhar esgoto de cerca de 500 mil imóveis da Zona Sul para tratamento.</p>
+            <details class="case-details">
+              <summary data-i18n="caseDetails">Ver contexto do projeto</summary>
+              <p data-i18n="case4Details">O artigo, publicado à época, dizia que o programa tinha como meta devolver um rio limpo à população até o fim de 2022. A bacia citada inclui bairros como Jardim Ibirapuera, Jardim Novo Santo Amaro e Piraporinha. A matéria não atribui essas ações à Vita Ambiental.</p>
+            </details>
+            <a class="case-source" href="./artigos.html#rio-pinheiros" data-i18n="case4Source">Ler o conteúdo sobre o Novo Rio Pinheiros ↗</a>
+          </article>
+        </div>
+        <aside class="transparency-note">
+          <p data-i18n="transparencyCopy">Para consultar os registros públicos relacionados ao Consórcio Performance Ângela, acesse o processo TC-10739.989.20 na ALESP.</p>
+          <a href="https://www.al.sp.gov.br/processo/1000541680" target="_blank" rel="noopener noreferrer" data-i18n="transparencyLink">Consultar processo oficial ↗</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="solucoes">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow" data-i18n="solutionsEyebrow">O que fazemos</p>
+          <h2 data-i18n="solutionsTitle">Soluções integradas para sistemas mais eficientes</h2>
+          <p data-i18n="solutionsCopy">Unimos conhecimento de campo, engenharia e tecnologia para apoiar a operação de água e esgoto em cada etapa.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true">01</span>
+            <h3 data-i18n="service1Title">Redução de perdas de água</h3>
+            <p data-i18n="service1Copy">Setorização, controle de pressão, pesquisa de vazamentos e ações para reduzir perdas reais e aparentes.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true">02</span>
+            <h3 data-i18n="service2Title">Combate a fraudes e regularização</h3>
+            <p data-i18n="service2Copy">Supressão de ligações clandestinas, regularização de redes de água e esgoto e recuperação de clientes e créditos vencidos.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true">03</span>
+            <h3 data-i18n="service3Title">Hidrometria inteligente</h3>
+            <p data-i18n="service3Copy">Instalação e substituição de hidrômetros por modelos inteligentes com transmissão remota de leituras via IoT.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true">04</span>
+            <h3 data-i18n="service4Title">Eficiência energética e infraestrutura</h3>
+            <p data-i18n="service4Copy">Modernização e automação de elevatórias, boosters e estações de tratamento de água e esgoto para reduzir o consumo de energia.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true">05</span>
+            <h3 data-i18n="service5Title">Contratos de performance</h3>
+            <p data-i18n="service5Copy">Projetos com metas definidas e acompanhamento de resultados para alinhar investimento e desempenho.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true">06</span>
+            <h3 data-i18n="service6Title">Programas de uso racional da água (PURA)</h3>
+            <p data-i18n="service6Copy">Projetos para economizar água e gerir o consumo em grandes clientes e regiões específicas.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="sobre">
+      <div class="container about-grid">
+        <div class="section-heading">
+          <p class="eyebrow" data-i18n="aboutEyebrow">Sobre a Vita</p>
+          <h2 data-i18n="aboutTitle">Experiência que transforma operação em impacto.</h2>
+          <div class="about-aside">
+            <strong data-i18n="aboutAsideTitle">Mais de uma década de atuação</strong>
+            <p data-i18n="aboutAsideCopy">Engenharia, água e energia orientadas por resultados e responsabilidade socioambiental.</p>
+            <strong data-i18n="missionTitle">Nossa missão</strong>
+            <p data-i18n="missionCopy">Proporcionar inovação e eficiência aos sistemas de saneamento no Brasil.</p>
+            <ul class="brand-values" aria-label="Valores da Vita Ambiental">
+              <li data-i18n="valueTrust">Confiança</li>
+              <li data-i18n="valueRespect">Respeito</li>
+              <li data-i18n="valueInnovation">Inovação</li>
+              <li data-i18n="valuePerformance">Performance</li>
+              <li data-i18n="valueResponsibility">Responsabilidade</li>
+            </ul>
+          </div>
+        </div>
+        <div class="about-copy">
+          <p data-i18n="aboutP1">A Vita Ambiental nasceu de um processo de cisão da Vitalux e atua no mercado há mais de dez anos.</p>
+          <p data-i18n="aboutP2">Sua equipe reúne experiência em diferentes áreas da engenharia, com destaque para projetos de performance implementados em companhias de saneamento.</p>
+          <p data-i18n="aboutP3">A empresa presta serviços de engenharia voltados ao uso eficiente de energia, água e outros recursos. Também incentiva soluções inovadoras que gerem impacto social positivo, com projetos pioneiros e implementações bem-sucedidas.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section performance" id="performance">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow" data-i18n="performanceEyebrow">Modelo de trabalho</p>
+          <h2 data-i18n="performanceTitle">Contratos de performance com foco em resultados</h2>
+          <p data-i18n="performanceCopy">Uma abordagem que organiza a implantação, mede resultados e vincula a remuneração às condições acordadas em contrato.</p>
+        </div>
+        <div class="phase-grid">
+          <article class="phase-card">
+            <span class="phase-number">01</span>
+            <h3 data-i18n="phase1Title">Implantação</h3>
+            <p data-i18n="phase1Copy">Execução do escopo e das melhorias previstas dentro do prazo definido para o projeto.</p>
+          </article>
+          <article class="phase-card">
+            <span class="phase-number">02</span>
+            <h3 data-i18n="phase2Title">Apuração de resultados</h3>
+            <p data-i18n="phase2Copy">Acompanhamento dos indicadores e verificação das metas estabelecidas no contrato.</p>
+          </article>
+          <article class="phase-card">
+            <span class="phase-number">03</span>
+            <h3 data-i18n="phase3Title">Remuneração por desempenho</h3>
+            <p data-i18n="phase3Copy">Modelo contratual que pode vincular parte da remuneração aos resultados apurados.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section social" id="redes">
+      <div class="container">
+        <div class="social-header">
+          <div class="section-heading">
+            <p class="eyebrow" data-i18n="socialEyebrow">Acompanhe</p>
+            <h2 data-i18n="socialTitle">Engenharia em movimento</h2>
+            <p data-i18n="socialCopy">Veja atualizações de projetos, equipes e iniciativas da Vita Ambiental.</p>
+          </div>
+          <div class="social-actions">
+            <a class="button button--outline" href="https://www.instagram.com/vita.ambiental/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+            <a class="button" href="https://wa.me/5511972310726" target="_blank" rel="noopener noreferrer" data-i18n="whatsappCta">Fale pelo WhatsApp ↗</a>
+          </div>
+        </div>
+        <div class="post-grid">
+          <a class="post-card" href="https://www.linkedin.com/posts/vita-ambiental-engenharia_reuni%C3%A3o-com-prefeituras-cons%C3%B3rcio-vp-activity-7523398698236604417-kkil/" target="_blank" rel="noopener noreferrer">
+            <span><small>LinkedIn</small><span data-i18n="post1">Reunião com prefeituras — Consórcio VP</span></span><span class="post-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="post-card" href="https://www.linkedin.com/posts/vita-ambiental-engenharia_plant%C3%A3o-em-sud-mennucci-consorcio-vp-activity-7525937313617719296-PPc3/" target="_blank" rel="noopener noreferrer">
+            <span><small>LinkedIn</small><span data-i18n="post2">Plantão em Sud Mennucci — Consórcio VP</span></span><span class="post-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="post-card" href="https://www.linkedin.com/posts/vita-ambiental-engenharia_vitamabiental-culturaorganizacional-saneamento-activity-7530041416480284672-sb5d/" target="_blank" rel="noopener noreferrer">
+            <span><small>LinkedIn</small><span data-i18n="post3">Cultura organizacional e saneamento</span></span><span class="post-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="post-card" href="https://www.linkedin.com/posts/vita-ambiental-engenharia_treinamento-dcp-consorcio-pv-activity-7530671413695770624-V_Cx/" target="_blank" rel="noopener noreferrer">
+            <span><small>LinkedIn</small><span data-i18n="post4">Treinamento DCP — Consórcio PV</span></span><span class="post-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="post-card" href="https://www.linkedin.com/posts/vita-ambiental-engenharia_lote-18-vita-ambiental-activity-7533228899040653312-Bk4V/" target="_blank" rel="noopener noreferrer">
+            <span><small>LinkedIn</small><span data-i18n="post5">Lote 18 — Vita Ambiental</span></span><span class="post-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="post-card" href="https://www.instagram.com/reel/DY9RtY5q7Pv/" target="_blank" rel="noopener noreferrer">
+            <span><small>Instagram · Assemae</small><span data-i18n="post6">Vita no 54º Congresso Nacional de Saneamento</span></span><span class="post-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contato">
+      <div class="container contact-card">
+        <div class="contact-content">
+          <p class="eyebrow" data-i18n="contactEyebrow">Vamos conversar</p>
+          <h2 data-i18n="contactTitle">Sua operação pode ser mais eficiente.</h2>
+          <p data-i18n="contactCopy">Fale com a equipe da Vita Ambiental para conhecer soluções de engenharia para água, esgoto e energia.</p>
+          <div class="contact-links">
+            <a href="tel:+551123845064">+55 (11) 2384-5064</a>
+            <a href="mailto:administrativo@vitaengenharia.com.br">administrativo@vitaengenharia.com.br</a>
+            <a href="https://wa.me/5511972310726" target="_blank" rel="noopener noreferrer" data-i18n="contactWhatsApp">WhatsApp: +55 (11) 97231-0726</a>
+          </div>
+        </div>
+        <form class="contact-form" id="contact-form">
+          <h3 data-i18n="contactFormTitle">Envie uma mensagem pelo WhatsApp</h3>
+          <div class="sr-only" aria-hidden="true">
+            <label>Não preencher
+              <input name="website" tabindex="-1" autocomplete="off">
+            </label>
+          </div>
+          <div class="form-row">
+            <label for="contact-name"><span data-i18n="contactName">Nome</span>
+              <input id="contact-name" name="name" autocomplete="name" maxlength="80" required>
+            </label>
+            <label for="contact-email"><span data-i18n="contactEmail">E-mail (opcional)</span>
+              <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="120">
+            </label>
+          </div>
+          <label for="contact-service"><span data-i18n="contactService">Assunto</span>
+            <select id="contact-service" name="service" required>
+              <option value="" data-i18n="contactChoose">Selecione uma área</option>
+              <option value="water-loss" data-i18n="service1Title">Redução de perdas de água</option>
+              <option value="fraud-regularization" data-i18n="service2Title">Combate a fraudes e regularização</option>
+              <option value="smart-metering" data-i18n="service3Title">Hidrometria inteligente</option>
+              <option value="energy" data-i18n="service4Title">Eficiência energética e infraestrutura</option>
+              <option value="performance-contracts" data-i18n="service5Title">Contratos de performance</option>
+              <option value="water-efficiency" data-i18n="service6Title">Programas de uso racional da água (PURA)</option>
+            </select>
+          </label>
+          <label for="contact-message"><span data-i18n="contactMessage">Como podemos ajudar?</span>
+            <textarea id="contact-message" name="message" maxlength="800" required></textarea>
+          </label>
+          <p class="form-notice" data-i18n="contactFormNotice">A mensagem será preparada no WhatsApp. Você poderá revisar e decidir se deseja enviá-la.</p>
+          <p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
+          <button class="button" type="submit" data-i18n="contactSend">Continuar no WhatsApp ↗</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="./artigos.html" aria-label="Vita Ambiental, abrir artigos">
+        <img class="brand-logo" src="assets/vita-logo.svg" alt="Vita Ambiental Engenharia">
+        <span>Vita Ambiental</span>
+      </a>
+      <span data-i18n="footerText">Engenharia com eficiência e impacto positivo.</span>
+      <a href="https://www.linkedin.com/company/102211627/" target="_blank" rel="noopener noreferrer" data-i18n="footerLinkedIn">LinkedIn ↗</a>
+      <a href="./codigo-de-etica-modernizado.html" data-i18n="footerEthics">Código de Ética (prévia)</a>
+      <a href="https://www.contatoseguro.com.br/vita-ambiental" target="_blank" rel="noopener noreferrer" data-i18n="ethicsChannel">Canal de Denúncia ↗</a>
+    </div>
+  </footer>
+
+  <script>
+    const copy = {
+      pt: {
+        pageTitle: "Vita Ambiental | Engenharia para saneamento",
+        metaDescription: "Engenharia para reduzir perdas de água, melhorar a eficiência energética e apoiar sistemas de saneamento.",
+        skip: "Pular para o conteúdo", navServices: "Soluções", navCases: "Projetos", navAbout: "Sobre", navPerformance: "Performance",
+        navNews: "Atualizações", navContact: "Fale conosco", languageLabel: "Idioma",
+        openMenu: "Abrir menu", closeMenu: "Fechar menu", filterGroup: "Filtrar projetos",
+        resultsLabel: "Resultados divulgados", valuesLabel: "Valores da Vita Ambiental",
+        heroEyebrow: "Engenharia · Saneamento · Tecnologia", heroTitle: "Engenharia que transforma a gestão da água.",
+        heroCopy: "Soluções para eficiência operacional, redução de perdas e impacto social positivo.",
+        heroCta: "Converse com nossos especialistas", heroSecondary: "Conheça as soluções",
+        heroNote: "Impacto social positivo por meio de soluções de saneamento.",
+        waterServices: "Conheça os serviços da Vita",
+        waterMessage: "Cada gota importa. Cuidar da água é cuidar do futuro.",
+        waterReveal: "Revelar mensagem e animar a água", waterHide: "Ocultar mensagem e animar a água novamente",
+        statWater: "de água recuperados", statFamilies: "famílias atendidas com regularização e melhorias no abastecimento",
+        statsNote: "Indicadores divulgados pela Vita Ambiental; período de referência a confirmar.",
+        solutionsEyebrow: "O que fazemos", solutionsTitle: "Soluções integradas para sistemas mais eficientes",
+        solutionsCopy: "Unimos conhecimento de campo, engenharia e tecnologia para apoiar a operação de água e esgoto em cada etapa.",
+        casesEyebrow: "Artigos e projetos", casesTitle: "Informações conforme publicadas nas fontes",
+        casesCopy: "Resumos de artigos da Vita. Cada texto identifica as empresas citadas na fonte e não implica que a Vita tenha executado o projeto.",
+        filterAll: "Todos", filterPerformance: "Performance", filterIot: "IoT", filterInfrastructure: "Infraestrutura",
+        case1Tag: "Consórcio Vitalux, Stemag e Restor · Sabesp", case1Title: "Jardim São Luiz: meta superada em 51%",
+        case1Copy: "A matéria informa que o consórcio Vitalux, Stemag e Restor venceu a licitação em 2013 para reduzir perdas e otimizar a operação do Setor Jardim São Luiz. Após a apuração, o resultado superou em 51% a meta inicial de redução do volume disponibilizado.",
+        caseSource: "Ler o artigo sobre o Jardim São Luiz ↗", caseDetails: "Ver contexto do projeto",
+        case1Details: "Segundo o artigo, o setor tinha 164 mil ligações e atendia cerca de 650 mil pessoas em quatro bairros. O contrato durou 60 meses: 18 meses de implantação e pré-operação, seis meses de apuração da performance e, depois, remuneração fixa.",
+        case2Tag: "Artigo sobre obras da Sabesp · Jardim Ângela",
+        case2Title: "Modernização do abastecimento de água",
+        case2Copy: "A matéria relata que a Sabesp iniciou obras na região em abril de 2019, com investimento anunciado de R$ 73 milhões. À época, a conclusão era prevista para o primeiro semestre de 2020, com benefício estimado para 380 mil moradores de nove bairros.",
+        case2Source: "Ler o artigo sobre as obras da Sabesp ↗",
+        case2Details: "O artigo lista Jardim Ângela, Jardim Capela, Alto da Riviera, Parque do Lago, Jardim São Lourenço, Jardim Turquesa, Chácara Santa Maria, Vera Cruz e Jardim Aracati. A matéria não atribui a execução das obras à Vita Ambiental.",
+        case3Tag: "Artigo sobre a Sabesp · IoT", case3Title: "Instalação de 100 mil hidrômetros inteligentes",
+        case3Copy: "Segundo a matéria, após testar o sistema, a Sabesp iniciou a instalação de 100 mil hidrômetros inteligentes nos maiores clientes da Grande São Paulo, com medição diária e remota do consumo.",
+        case3Details: "O artigo explica que a tecnologia IoT conecta dispositivos à internet por sensores e programas de computador. A informação publicada trata da iniciativa da Sabesp; não atribui a instalação à Vita Ambiental.",
+        case3Source: "Ler o artigo sobre a iniciativa da Sabesp ↗",
+        case4Tag: "Artigo sobre o Novo Rio Pinheiros · Sabesp", case4Title: "Ações na bacia do córrego Ponte Baixa",
+        case4Copy: "A matéria descreve o programa Novo Rio Pinheiros e informa que a Sabesp atuava para melhorar a qualidade da água dos afluentes e encaminhar esgoto de cerca de 500 mil imóveis da Zona Sul para tratamento.",
+        case4Details: "O artigo, publicado à época, dizia que o programa tinha como meta devolver um rio limpo à população até o fim de 2022. A bacia citada inclui bairros como Jardim Ibirapuera, Jardim Novo Santo Amaro e Piraporinha. A matéria não atribui essas ações à Vita Ambiental.",
+        case4Source: "Ler o artigo sobre o Novo Rio Pinheiros ↗",
+        transparencyCopy: "Para consultar os registros públicos relacionados ao Consórcio Performance Ângela, acesse o processo TC-10739.989.20 na ALESP.",
+        transparencyLink: "Consultar processo oficial ↗",
+        service1Title: "Redução de perdas de água", service1Copy: "Controle ativo de vazamentos pela metodologia ABENDI, instalação de VRPs e otimização de redes para reduzir o desperdício físico de água.",
+        service2Title: "Combate a fraudes e regularização", service2Copy: "Supressão de ligações clandestinas, regularização de redes de água e esgoto e recuperação de clientes e créditos vencidos.",
+        service3Title: "Hidrometria inteligente", service3Copy: "Instalação e substituição de hidrômetros por modelos inteligentes com transmissão remota de leituras via IoT.",
+        service4Title: "Eficiência energética e infraestrutura", service4Copy: "Modernização e automação de elevatórias, boosters e estações de tratamento de água e esgoto para reduzir o consumo de energia.",
+        service5Title: "Contratos de performance", service5Copy: "Projetos com metas definidas e acompanhamento de resultados para alinhar investimento e desempenho.",
+        service6Title: "Programas de uso racional da água (PURA)", service6Copy: "Projetos para economizar água e gerir o consumo em grandes clientes e regiões específicas.",
+        aboutEyebrow: "Sobre a Vita", aboutTitle: "Experiência que transforma operação em impacto.",
+        aboutAsideTitle: "Mais de uma década de atuação", aboutAsideCopy: "Engenharia, água e energia orientadas por resultados e responsabilidade socioambiental.",
+        missionTitle: "Nossa missão", missionCopy: "Proporcionar inovação e eficiência aos sistemas de saneamento no Brasil.",
+        valueTrust: "Confiança", valueRespect: "Respeito", valueInnovation: "Inovação",
+        valuePerformance: "Performance", valueResponsibility: "Responsabilidade",
+        aboutP1: "A Vita Ambiental nasceu de um processo de cisão da Vitalux e atua no mercado há mais de dez anos.",
+        aboutP2: "Sua equipe reúne experiência em diferentes áreas da engenharia, com destaque para projetos de performance implementados em companhias de saneamento.",
+        aboutP3: "A empresa presta serviços de engenharia voltados ao uso eficiente de energia, água e outros recursos. Também incentiva soluções inovadoras que gerem impacto social positivo, com projetos pioneiros e implementações bem-sucedidas.",
+        performanceEyebrow: "Modelo de trabalho", performanceTitle: "Contratos de performance com foco em resultados",
+        performanceCopy: "Uma abordagem que organiza a implantação, mede resultados e vincula a remuneração às condições acordadas em contrato.",
+        phase1Title: "Implantação", phase1Copy: "Execução do escopo e das melhorias previstas dentro do prazo definido para o projeto.",
+        phase2Title: "Apuração de resultados", phase2Copy: "Acompanhamento dos indicadores e verificação das metas estabelecidas no contrato.",
+        phase3Title: "Remuneração por desempenho", phase3Copy: "Modelo contratual que pode vincular parte da remuneração aos resultados apurados.",
+        socialEyebrow: "Acompanhe", socialTitle: "Engenharia em movimento",
+        socialCopy: "Veja atualizações de projetos, equipes e iniciativas da Vita Ambiental.",
+        whatsappCta: "Fale pelo WhatsApp ↗", post1: "Reunião com prefeituras — Consórcio VP",
+        post2: "Plantão em Sud Mennucci — Consórcio VP", post3: "Cultura organizacional e saneamento",
+        post4: "Treinamento DCP — Consórcio PV", post5: "Lote 18 — Vita Ambiental",
+        contactEyebrow: "Vamos conversar", contactTitle: "Sua operação pode ser mais eficiente.",
+        contactCopy: "Fale com a equipe da Vita Ambiental para conhecer soluções de engenharia para água, esgoto e energia.",
+        contactWhatsApp: "WhatsApp: +55 (11) 97231-0726", footerText: "Engenharia com eficiência e impacto positivo.",
+        contactFormTitle: "Envie uma mensagem pelo WhatsApp", contactName: "Nome", contactEmail: "E-mail (opcional)",
+        contactService: "Assunto", contactChoose: "Selecione uma área", contactMessage: "Como podemos ajudar?",
+        contactFormNotice: "A mensagem será preparada no WhatsApp. Você poderá revisar e decidir se deseja enviá-la.",
+        contactSend: "Continuar no WhatsApp ↗", waGreeting: "Olá, sou", waEmail: "E-mail",
+        waService: "Assunto", waMessage: "Mensagem",
+        post6: "Participação da Vita no 54º CNSA",
+        footerLinkedIn: "LinkedIn ↗", footerEthics: "Código de Ética (prévia)",
+        ethicsChannel: "Canal de Denúncia ↗"
+      },
+      en: {
+        pageTitle: "Vita Ambiental | Water and sanitation engineering",
+        metaDescription: "Engineering to reduce water losses, improve energy efficiency, and support water and sanitation systems.",
+        skip: "Skip to content", navServices: "Solutions", navCases: "Projects", navAbout: "About", navPerformance: "Performance",
+        navNews: "Updates", navContact: "Contact us", languageLabel: "Language",
+        openMenu: "Open menu", closeMenu: "Close menu", filterGroup: "Filter projects",
+        resultsLabel: "Reported results", valuesLabel: "Vita Ambiental values",
+        heroEyebrow: "Engineering · Water and sanitation · Technology", heroTitle: "Engineering that transforms water management.",
+        heroCopy: "Solutions for operational efficiency, water-loss reduction, and positive social impact.",
+        heroCta: "Talk to our specialists", heroSecondary: "Explore our solutions",
+        heroNote: "Positive social impact through water and sanitation solutions.",
+        waterServices: "Explore Vita's services",
+        waterMessage: "Every drop matters. Caring for water means caring for the future.",
+        waterReveal: "Reveal the message and animate the water", waterHide: "Hide the message and replay the water",
+        statWater: "of water recovered", statFamilies: "families served through water-network regularization and supply improvements",
+        statsNote: "Figures published by Vita Ambiental; reporting period to be confirmed.",
+        solutionsEyebrow: "What we do", solutionsTitle: "Integrated solutions for more efficient systems",
+        solutionsCopy: "We combine field expertise, engineering, and technology to support water and wastewater operations at every stage.",
+        casesEyebrow: "Articles and projects", casesTitle: "Information as reported in the sources",
+        casesCopy: "Summaries of Vita articles. Each text identifies the companies named in its source; inclusion does not imply Vita carried out the project.",
+        filterAll: "All", filterPerformance: "Performance", filterIot: "IoT", filterInfrastructure: "Infrastructure",
+        case1Tag: "Vitalux, Stemag and Restor consortium · Sabesp", case1Title: "Jardim São Luiz: target exceeded by 51%",
+        case1Copy: "The article reports that the Vitalux, Stemag, and Restor consortium won the 2013 bid to reduce water losses and optimize operations in the Jardim São Luiz sector. The performance assessment exceeded the initial target for reducing supplied water by 51%.",
+        caseSource: "Read the Jardim São Luiz article ↗", caseDetails: "Project context",
+        case1Details: "According to the article, the sector had 164,000 connections and served around 650,000 people in four neighborhoods. The 60-month contract included 18 months of implementation and pre-operation, six months of performance assessment, and then a fixed-remuneration phase.",
+        case2Tag: "Article about Sabesp works · Jardim Ângela",
+        case2Title: "Water-supply infrastructure upgrade",
+        case2Copy: "The article reports that Sabesp began works in the area in April 2019, with an announced investment of R$73 million. At the time, completion was expected in the first half of 2020, with an estimated benefit for 380,000 residents across nine neighborhoods.",
+        case2Source: "Read the article about Sabesp's works ↗",
+        case2Details: "The article lists Jardim Ângela, Jardim Capela, Alto da Riviera, Parque do Lago, Jardim São Lourenço, Jardim Turquesa, Chácara Santa Maria, Vera Cruz, and Jardim Aracati. It does not attribute the works to Vita Ambiental.",
+        case3Tag: "Article about Sabesp · IoT", case3Title: "Installation of 100,000 smart water meters",
+        case3Copy: "According to the article, after testing the system, Sabesp began installing 100,000 smart meters for its largest customers in Greater São Paulo, with daily remote water-consumption readings.",
+        case3Details: "The article explains that IoT connects devices to the internet using sensors and software. It describes a Sabesp initiative and does not attribute the installation to Vita Ambiental.",
+        case3Source: "Read the article about Sabesp's initiative ↗",
+        case4Tag: "Article about Novo Rio Pinheiros · Sabesp", case4Title: "Actions in the Ponte Baixa stream basin",
+        case4Copy: "The article describes the Novo Rio Pinheiros program and reports that Sabesp was working to improve the water quality of tributaries and route sewage from around 500,000 properties in São Paulo's South Zone for treatment.",
+        case4Details: "When published, the article said the program aimed to return a clean river to the public by the end of 2022. The basin includes neighborhoods such as Jardim Ibirapuera, Jardim Novo Santo Amaro, and Piraporinha. The article does not attribute these actions to Vita Ambiental.",
+        case4Source: "Read the article about Novo Rio Pinheiros ↗",
+        transparencyCopy: "Public records related to the Consórcio Performance Ângela are available in case TC-10739.989.20 at the São Paulo Legislative Assembly (ALESP).",
+        transparencyLink: "View the official record ↗",
+        service1Title: "Water-loss reduction", service1Copy: "Active leak control using ABENDI methodology, pressure-reducing valve installation, and network optimization to reduce physical water waste.",
+        service2Title: "Fraud prevention and regularization", service2Copy: "Removal of unauthorized connections, regularization of water and sewer networks, and support for customer and overdue-credit recovery.",
+        service3Title: "Smart metering", service3Copy: "Installation and replacement of conventional meters with smart models that transmit readings remotely via IoT.",
+        service4Title: "Energy efficiency and infrastructure", service4Copy: "Modernization and automation of pumping stations, booster stations, and water and wastewater treatment plants to reduce electricity use.",
+        service5Title: "Performance-based contracts", service5Copy: "Projects with defined targets and performance tracking to align investment and results.",
+        service6Title: "Water-efficiency programs (PURA)", service6Copy: "Projects focused on water savings and smarter consumption management for large customers and specific areas.",
+        aboutEyebrow: "About Vita", aboutTitle: "Experience that turns operations into impact.",
+        aboutAsideTitle: "Over a decade of experience", aboutAsideCopy: "Engineering, water, and energy guided by results and social and environmental responsibility.",
+        missionTitle: "Our mission", missionCopy: "To bring innovation and efficiency to water and sanitation systems in Brazil.",
+        valueTrust: "Trust", valueRespect: "Respect", valueInnovation: "Innovation",
+        valuePerformance: "Performance", valueResponsibility: "Responsibility",
+        aboutP1: "Vita Ambiental was established following the spin-off of Vitalux and has been operating in the market for over ten years.",
+        aboutP2: "Its team brings together expertise across several engineering fields, with particular experience in performance-based projects implemented at water and sanitation utilities.",
+        aboutP3: "The company provides engineering services focused on the efficient use of energy, water, and other resources. It also promotes innovative solutions that create a positive social impact through pioneering projects and successful implementation.",
+        performanceEyebrow: "How we work", performanceTitle: "Performance-based contracts focused on results",
+        performanceCopy: "An approach that structures implementation, measures outcomes, and links compensation to the terms agreed in the contract.",
+        phase1Title: "Implementation", phase1Copy: "Delivery of the agreed scope and improvements within the project timeline.",
+        phase2Title: "Results assessment", phase2Copy: "Tracking performance indicators and verifying the targets set out in the contract.",
+        phase3Title: "Performance-based compensation", phase3Copy: "A contractual model that may link part of the compensation to measured results.",
+        socialEyebrow: "Follow along", socialTitle: "Engineering in action",
+        socialCopy: "Get updates on Vita Ambiental's projects, teams, and initiatives.",
+        whatsappCta: "Message us on WhatsApp ↗", post1: "Meeting with municipalities — VP Consortium",
+        post2: "Field support in Sud Mennucci — VP Consortium", post3: "Organizational culture and sanitation",
+        post4: "DCP training — PV Consortium", post5: "Lot 18 — Vita Ambiental",
+        contactEyebrow: "Let's talk", contactTitle: "Your operation can be more efficient.",
+        contactCopy: "Talk to the Vita Ambiental team about engineering solutions for water, wastewater, and energy.",
+        contactWhatsApp: "WhatsApp: +55 (11) 97231-0726", footerText: "Engineering for efficiency and positive impact.",
+        contactFormTitle: "Send a message on WhatsApp", contactName: "Name", contactEmail: "Email (optional)",
+        contactService: "Topic", contactChoose: "Select an area", contactMessage: "How can we help?",
+        contactFormNotice: "Your message will be prepared in WhatsApp. You can review it and decide whether to send it.",
+        contactSend: "Continue to WhatsApp ↗", waGreeting: "Hello, my name is", waEmail: "Email",
+        waService: "Topic", waMessage: "Message",
+        post6: "Vita at the 54th National Sanitation Congress",
+        footerLinkedIn: "LinkedIn ↗", footerEthics: "Code of Ethics (preview)",
+        ethicsChannel: "Ethics reporting channel ↗"
+      },
+      es: {
+        pageTitle: "Vita Ambiental | Ingeniería para el saneamiento",
+        metaDescription: "Ingeniería para reducir pérdidas de agua, mejorar la eficiencia energética y apoyar sistemas de saneamiento.",
+        skip: "Saltar al contenido", navServices: "Soluciones", navCases: "Proyectos", navAbout: "Nosotros", navPerformance: "Desempeño",
+        navNews: "Novedades", navContact: "Contáctanos", languageLabel: "Idioma",
+        openMenu: "Abrir menú", closeMenu: "Cerrar menú", filterGroup: "Filtrar proyectos",
+        resultsLabel: "Resultados publicados", valuesLabel: "Valores de Vita Ambiental",
+        heroEyebrow: "Ingeniería · Saneamiento · Tecnología", heroTitle: "Ingeniería que transforma la gestión del agua.",
+        heroCopy: "Soluciones para la eficiencia operativa, la reducción de pérdidas y el impacto social positivo.",
+        heroCta: "Habla con nuestros especialistas", heroSecondary: "Conoce nuestras soluciones",
+        heroNote: "Impacto social positivo mediante soluciones de saneamiento.",
+        waterServices: "Conoce los servicios de Vita",
+        waterMessage: "Cada gota importa. Cuidar el agua es cuidar el futuro.",
+        waterReveal: "Revelar el mensaje y animar el agua", waterHide: "Ocultar el mensaje y volver a animar el agua",
+        statWater: "de agua recuperados", statFamilies: "familias atendidas con regularización y mejoras en el abastecimiento",
+        statsNote: "Cifras publicadas por Vita Ambiental; período de referencia por confirmar.",
+        solutionsEyebrow: "Qué hacemos", solutionsTitle: "Soluciones integradas para sistemas más eficientes",
+        solutionsCopy: "Combinamos experiencia de campo, ingeniería y tecnología para apoyar la operación de agua y aguas residuales en cada etapa.",
+        casesEyebrow: "Artículos y proyectos", casesTitle: "Información según las fuentes",
+        casesCopy: "Resúmenes de artículos de Vita. Cada texto identifica las empresas citadas en su fuente; su inclusión no significa que Vita haya ejecutado el proyecto.",
+        filterAll: "Todos", filterPerformance: "Desempeño", filterIot: "IoT", filterInfrastructure: "Infraestructura",
+        case1Tag: "Consorcio Vitalux, Stemag y Restor · Sabesp", case1Title: "Jardim São Luiz: meta superada en un 51%",
+        case1Copy: "El artículo informa que el consorcio Vitalux, Stemag y Restor ganó la licitación de 2013 para reducir pérdidas y optimizar las operaciones del sector Jardim São Luiz. La evaluación superó en un 51% la meta inicial de reducción del volumen suministrado.",
+        caseSource: "Leer el artículo sobre Jardim São Luiz ↗", caseDetails: "Contexto del proyecto",
+        case1Details: "Según el artículo, el sector tenía 164.000 conexiones y atendía a unas 650.000 personas en cuatro barrios. El contrato duró 60 meses: 18 de implementación y preoperación, seis de evaluación del desempeño y, después, una fase de remuneración fija.",
+        case2Tag: "Artículo sobre obras de Sabesp · Jardim Ângela",
+        case2Title: "Modernización del abastecimiento de agua",
+        case2Copy: "El artículo informa que Sabesp inició obras en la región en abril de 2019, con una inversión anunciada de R$ 73 millones. En ese momento, se preveía concluirlas en el primer semestre de 2020 y beneficiar a 380.000 habitantes de nueve barrios.",
+        case2Source: "Leer el artículo sobre las obras de Sabesp ↗",
+        case2Details: "El artículo menciona Jardim Ângela, Jardim Capela, Alto da Riviera, Parque do Lago, Jardim São Lourenço, Jardim Turquesa, Chácara Santa Maria, Vera Cruz y Jardim Aracati. No atribuye las obras a Vita Ambiental.",
+        case3Tag: "Artículo sobre Sabesp · IoT", case3Title: "Instalación de 100.000 medidores inteligentes",
+        case3Copy: "Según el artículo, tras probar el sistema, Sabesp comenzó a instalar 100.000 medidores inteligentes para sus mayores clientes de la Gran São Paulo, con medición diaria y remota del consumo.",
+        case3Details: "El artículo explica que IoT conecta dispositivos a internet mediante sensores y programas. Describe una iniciativa de Sabesp y no atribuye la instalación a Vita Ambiental.",
+        case3Source: "Leer el artículo sobre la iniciativa de Sabesp ↗",
+        case4Tag: "Artículo sobre Novo Rio Pinheiros · Sabesp", case4Title: "Acciones en la cuenca del arroyo Ponte Baixa",
+        case4Copy: "El artículo describe el programa Novo Rio Pinheiros e informa que Sabesp trabajaba para mejorar la calidad del agua de los afluentes y conducir a tratamiento las aguas residuales de unos 500.000 inmuebles de la Zona Sur de São Paulo.",
+        case4Details: "Cuando se publicó, el artículo decía que el programa tenía como objetivo devolver un río limpio a la población a finales de 2022. La cuenca incluye barrios como Jardim Ibirapuera, Jardim Novo Santo Amaro y Piraporinha. El artículo no atribuye estas acciones a Vita Ambiental.",
+        case4Source: "Leer el artículo sobre Novo Rio Pinheiros ↗",
+        transparencyCopy: "Los registros públicos relacionados con el Consorcio Performance Ângela están disponibles en el proceso TC-10739.989.20 de la Asamblea Legislativa de São Paulo (ALESP).",
+        transparencyLink: "Consultar el registro oficial ↗",
+        service1Title: "Reducción de pérdidas de agua", service1Copy: "Control activo de fugas según la metodología ABENDI, instalación de válvulas reductoras de presión y optimización de redes para reducir el desperdicio físico de agua.",
+        service2Title: "Prevención del fraude y regularización", service2Copy: "Eliminación de conexiones clandestinas, regularización de redes de agua y alcantarillado y apoyo a la recuperación de clientes y créditos vencidos.",
+        service3Title: "Medición inteligente", service3Copy: "Instalación y sustitución de medidores convencionales por modelos inteligentes con transmisión remota de lecturas vía IoT.",
+        service4Title: "Eficiencia energética e infraestructura", service4Copy: "Modernización y automatización de estaciones de bombeo, boosters y plantas de tratamiento de agua y aguas residuales para reducir el consumo eléctrico.",
+        service5Title: "Contratos por desempeño", service5Copy: "Proyectos con metas definidas y seguimiento de resultados para alinear inversión y desempeño.",
+        service6Title: "Programas de uso eficiente del agua (PURA)", service6Copy: "Proyectos para ahorrar agua y gestionar el consumo en grandes clientes y zonas específicas.",
+        aboutEyebrow: "Sobre Vita", aboutTitle: "Experiencia que convierte la operación en impacto.",
+        aboutAsideTitle: "Más de una década de experiencia", aboutAsideCopy: "Ingeniería, agua y energía guiadas por resultados y responsabilidad socioambiental.",
+        missionTitle: "Nuestra misión", missionCopy: "Promover la innovación y la eficiencia en los sistemas de saneamiento de Brasil.",
+        valueTrust: "Confianza", valueRespect: "Respeto", valueInnovation: "Innovación",
+        valuePerformance: "Desempeño", valueResponsibility: "Responsabilidad",
+        aboutP1: "Vita Ambiental nació tras la escisión de Vitalux y lleva más de diez años operando en el mercado.",
+        aboutP2: "Su equipo reúne experiencia en distintas áreas de la ingeniería, con especial énfasis en proyectos basados en el desempeño implementados en empresas de saneamiento.",
+        aboutP3: "La empresa presta servicios de ingeniería orientados al uso eficiente de la energía, el agua y otros recursos. También promueve soluciones innovadoras que generan un impacto social positivo, con proyectos pioneros e implementaciones exitosas.",
+        performanceEyebrow: "Cómo trabajamos", performanceTitle: "Contratos por desempeño enfocados en resultados",
+        performanceCopy: "Un enfoque que organiza la implementación, mide los resultados y vincula la remuneración a las condiciones acordadas en el contrato.",
+        phase1Title: "Implementación", phase1Copy: "Ejecución del alcance y de las mejoras previstas dentro del plazo definido para el proyecto.",
+        phase2Title: "Evaluación de resultados", phase2Copy: "Seguimiento de indicadores y verificación de las metas establecidas en el contrato.",
+        phase3Title: "Remuneración por desempeño", phase3Copy: "Modelo contractual que puede vincular parte de la remuneración a los resultados obtenidos.",
+        socialEyebrow: "Síguenos", socialTitle: "Ingeniería en acción",
+        socialCopy: "Descubre novedades sobre proyectos, equipos e iniciativas de Vita Ambiental.",
+        whatsappCta: "Escríbenos por WhatsApp ↗", post1: "Reunión con municipios — Consorcio VP",
+        post2: "Atención en Sud Mennucci — Consorcio VP", post3: "Cultura organizacional y saneamiento",
+        post4: "Capacitación DCP — Consorcio PV", post5: "Lote 18 — Vita Ambiental",
+        contactEyebrow: "Hablemos", contactTitle: "Tu operación puede ser más eficiente.",
+        contactCopy: "Habla con el equipo de Vita Ambiental sobre soluciones de ingeniería para agua, alcantarillado y energía.",
+        contactWhatsApp: "WhatsApp: +55 (11) 97231-0726", footerText: "Ingeniería para la eficiencia y el impacto positivo.",
+        contactFormTitle: "Envía un mensaje por WhatsApp", contactName: "Nombre", contactEmail: "Correo electrónico (opcional)",
+        contactService: "Asunto", contactChoose: "Selecciona un área", contactMessage: "¿Cómo podemos ayudarte?",
+        contactFormNotice: "El mensaje se preparará en WhatsApp. Podrás revisarlo y decidir si deseas enviarlo.",
+        contactSend: "Continuar en WhatsApp ↗", waGreeting: "Hola, soy", waEmail: "Correo electrónico",
+        waService: "Asunto", waMessage: "Mensaje",
+        post6: "Vita en el 54.º Congreso Nacional de Saneamiento",
+        footerLinkedIn: "LinkedIn ↗", footerEthics: "Código de Ética (vista previa)",
+        ethicsChannel: "Canal de denuncias ↗"
+      },
+      fr: {
+        pageTitle: "Vita Ambiental | Ingénierie de l’eau et de l’assainissement",
+        metaDescription: "Ingénierie pour réduire les pertes d’eau, améliorer l’efficacité énergétique et accompagner les systèmes d’assainissement.",
+        skip: "Aller au contenu", navServices: "Solutions", navCases: "Projets", navAbout: "À propos", navPerformance: "Performance",
+        navNews: "Actualités", navContact: "Nous contacter", languageLabel: "Langue",
+        openMenu: "Ouvrir le menu", closeMenu: "Fermer le menu", filterGroup: "Filtrer les projets",
+        resultsLabel: "Résultats publiés", valuesLabel: "Valeurs de Vita Ambiental",
+        heroEyebrow: "Ingénierie · Eau et assainissement · Technologie", heroTitle: "L’ingénierie qui transforme la gestion de l’eau.",
+        heroCopy: "Des solutions pour améliorer l’efficacité opérationnelle, réduire les pertes et générer un impact social positif.",
+        heroCta: "Parlez à nos spécialistes", heroSecondary: "Découvrir nos solutions",
+        heroNote: "Un impact social positif grâce à des solutions d’assainissement.",
+        waterServices: "Découvrir les services de Vita",
+        waterMessage: "Chaque goutte compte. Prendre soin de l’eau, c’est prendre soin de l’avenir.",
+        waterReveal: "Afficher le message et animer l’eau", waterHide: "Masquer le message et relancer l’animation",
+        statWater: "d’eau récupérés", statFamilies: "familles accompagnées grâce à la régularisation et à l’amélioration de l’approvisionnement",
+        statsNote: "Chiffres publiés par Vita Ambiental ; période de référence à confirmer.",
+        solutionsEyebrow: "Nos activités", solutionsTitle: "Des solutions intégrées pour des systèmes plus efficaces",
+        solutionsCopy: "Nous associons expérience de terrain, ingénierie et technologie pour accompagner l’exploitation des réseaux d’eau et d’assainissement à chaque étape.",
+        casesEyebrow: "Articles et projets", casesTitle: "Informations conformes aux sources",
+        casesCopy: "Résumés d’articles de Vita. Chaque texte précise les entreprises citées dans sa source ; sa présence ne signifie pas que Vita a réalisé le projet.",
+        filterAll: "Tous", filterPerformance: "Performance", filterIot: "IoT", filterInfrastructure: "Infrastructures",
+        case1Tag: "Consortium Vitalux, Stemag et Restor · Sabesp", case1Title: "Jardim São Luiz : objectif dépassé de 51 %",
+        case1Copy: "L’article indique que le consortium Vitalux, Stemag et Restor a remporté l’appel d’offres de 2013 pour réduire les pertes et optimiser l’exploitation du secteur Jardim São Luiz. L’évaluation a dépassé de 51 % l’objectif initial de réduction du volume d’eau distribué.",
+        caseSource: "Lire l’article sur Jardim São Luiz ↗", caseDetails: "Contexte du projet",
+        case1Details: "Selon l’article, le secteur comptait 164 000 branchements et desservait environ 650 000 personnes dans quatre quartiers. Le contrat a duré 60 mois : 18 mois de mise en œuvre et de pré-exploitation, six mois d’évaluation, puis une phase de rémunération fixe.",
+        case2Tag: "Article sur les travaux de Sabesp · Jardim Ângela",
+        case2Title: "Modernisation de l’approvisionnement en eau",
+        case2Copy: "L’article indique que Sabesp a commencé les travaux dans la région en avril 2019, avec un investissement annoncé de 73 millions de réaux. À l’époque, leur achèvement était prévu au premier semestre 2020 et devait bénéficier à 380 000 habitants de neuf quartiers.",
+        case2Source: "Lire l’article sur les travaux de Sabesp ↗",
+        case2Details: "L’article cite Jardim Ângela, Jardim Capela, Alto da Riviera, Parque do Lago, Jardim São Lourenço, Jardim Turquesa, Chácara Santa Maria, Vera Cruz et Jardim Aracati. Il n’attribue pas les travaux à Vita Ambiental.",
+        case3Tag: "Article sur Sabesp · IoT", case3Title: "Installation de 100 000 compteurs intelligents",
+        case3Copy: "Selon l’article, après un essai du système, Sabesp a commencé à installer 100 000 compteurs intelligents chez ses plus grands clients de la région métropolitaine de São Paulo, avec un relevé quotidien à distance.",
+        case3Details: "L’article explique que l’IoT connecte des appareils à Internet grâce à des capteurs et des logiciels. Il décrit une initiative de Sabesp et n’attribue pas l’installation à Vita Ambiental.",
+        case3Source: "Lire l’article sur l’initiative de Sabesp ↗",
+        case4Tag: "Article sur Novo Rio Pinheiros · Sabesp", case4Title: "Actions dans le bassin du ruisseau Ponte Baixa",
+        case4Copy: "L’article décrit le programme Novo Rio Pinheiros et indique que Sabesp intervenait pour améliorer la qualité de l’eau des affluents et acheminer vers le traitement les eaux usées d’environ 500 000 propriétés du sud de São Paulo.",
+        case4Details: "À sa publication, l’article indiquait que le programme visait à rendre une rivière propre à la population d’ici fin 2022. Le bassin comprend notamment Jardim Ibirapuera, Jardim Novo Santo Amaro et Piraporinha. L’article n’attribue pas ces actions à Vita Ambiental.",
+        case4Source: "Lire l’article sur Novo Rio Pinheiros ↗",
+        transparencyCopy: "Les documents publics liés au Consortium Performance Ângela sont consultables dans le dossier TC-10739.989.20 auprès de l’Assemblée législative de São Paulo (ALESP).",
+        transparencyLink: "Consulter le dossier officiel ↗",
+        service1Title: "Réduction des pertes d’eau", service1Copy: "Contrôle actif des fuites selon la méthodologie ABENDI, installation de réducteurs de pression et optimisation des réseaux pour limiter le gaspillage physique de l’eau.",
+        service2Title: "Lutte contre la fraude et régularisation", service2Copy: "Suppression des branchements clandestins, régularisation des réseaux d’eau et d’assainissement, et accompagnement du recouvrement des clients et créances échues.",
+        service3Title: "Comptage intelligent", service3Copy: "Installation et remplacement de compteurs conventionnels par des modèles intelligents transmettant les relevés à distance via l’IoT.",
+        service4Title: "Efficacité énergétique et infrastructures", service4Copy: "Modernisation et automatisation des stations de pompage, surpresseurs et usines de traitement de l’eau et des eaux usées afin de réduire la consommation électrique.",
+        service5Title: "Contrats de performance", service5Copy: "Des projets avec des objectifs définis et un suivi des résultats pour aligner investissement et performance.",
+        service6Title: "Programmes d’utilisation rationnelle de l’eau (PURA)", service6Copy: "Projets d’économie d’eau et de gestion de la consommation pour les grands clients et des zones spécifiques.",
+        aboutEyebrow: "À propos de Vita", aboutTitle: "L’expérience qui transforme l’exploitation en impact.",
+        aboutAsideTitle: "Plus de dix ans d’expérience", aboutAsideCopy: "L’ingénierie, l’eau et l’énergie guidées par les résultats et la responsabilité socio-environnementale.",
+        missionTitle: "Notre mission", missionCopy: "Apporter innovation et efficacité aux systèmes d’eau et d’assainissement au Brésil.",
+        valueTrust: "Confiance", valueRespect: "Respect", valueInnovation: "Innovation",
+        valuePerformance: "Performance", valueResponsibility: "Responsabilité",
+        aboutP1: "Vita Ambiental est née à la suite de la scission de Vitalux et exerce son activité sur le marché depuis plus de dix ans.",
+        aboutP2: "Son équipe réunit des professionnels expérimentés dans différents domaines de l’ingénierie, notamment dans les projets axés sur la performance mis en œuvre auprès d’opérateurs de l’eau et de l’assainissement.",
+        aboutP3: "L’entreprise fournit des services d’ingénierie axés sur l’utilisation efficace de l’énergie, de l’eau et d’autres ressources. Elle encourage également des solutions innovantes ayant un impact social positif, grâce à des projets pionniers et à leur mise en œuvre réussie.",
+        performanceEyebrow: "Notre méthode", performanceTitle: "Des contrats de performance axés sur les résultats",
+        performanceCopy: "Une approche qui structure la mise en œuvre, mesure les résultats et lie la rémunération aux conditions définies dans le contrat.",
+        phase1Title: "Mise en œuvre", phase1Copy: "Réalisation du périmètre et des améliorations prévues dans les délais définis pour le projet.",
+        phase2Title: "Évaluation des résultats", phase2Copy: "Suivi des indicateurs et vérification des objectifs définis dans le contrat.",
+        phase3Title: "Rémunération liée à la performance", phase3Copy: "Un modèle contractuel qui peut lier une partie de la rémunération aux résultats mesurés.",
+        socialEyebrow: "Suivez-nous", socialTitle: "L’ingénierie en action",
+        socialCopy: "Retrouvez les actualités des projets, des équipes et des initiatives de Vita Ambiental.",
+        whatsappCta: "Écrivez-nous sur WhatsApp ↗", post1: "Réunion avec les municipalités — Consortium VP",
+        post2: "Intervention à Sud Mennucci — Consortium VP", post3: "Culture organisationnelle et assainissement",
+        post4: "Formation DCP — Consortium PV", post5: "Lot 18 — Vita Ambiental",
+        contactEyebrow: "Parlons-en", contactTitle: "Votre exploitation peut gagner en efficacité.",
+        contactCopy: "Contactez l’équipe de Vita Ambiental pour découvrir nos solutions d’ingénierie pour l’eau, l’assainissement et l’énergie.",
+        contactWhatsApp: "WhatsApp : +55 (11) 97231-0726", footerText: "L’ingénierie au service de l’efficacité et d’un impact positif.",
+        contactFormTitle: "Envoyer un message sur WhatsApp", contactName: "Nom", contactEmail: "E-mail (facultatif)",
+        contactService: "Sujet", contactChoose: "Sélectionnez un domaine", contactMessage: "Comment pouvons-nous vous aider ?",
+        contactFormNotice: "Votre message sera préparé dans WhatsApp. Vous pourrez le relire et décider de l’envoyer.",
+        contactSend: "Continuer sur WhatsApp ↗", waGreeting: "Bonjour, je m’appelle", waEmail: "E-mail",
+        waService: "Sujet", waMessage: "Message",
+        post6: "Vita au 54e Congrès national de l’assainissement",
+        footerLinkedIn: "LinkedIn ↗", footerEthics: "Code d’éthique (aperçu)",
+        ethicsChannel: "Canal de signalement ↗"
+      },
+      it: {
+        pageTitle: "Vita Ambiental | Ingegneria per i servizi idrici",
+        metaDescription: "Ingegneria per ridurre le perdite d’acqua, migliorare l’efficienza energetica e supportare i servizi idrici.",
+        skip: "Vai al contenuto", navServices: "Soluzioni", navCases: "Progetti", navAbout: "Chi siamo", navPerformance: "Performance",
+        navNews: "Aggiornamenti", navContact: "Contattaci", languageLabel: "Lingua",
+        openMenu: "Apri il menu", closeMenu: "Chiudi il menu", filterGroup: "Filtra i progetti",
+        resultsLabel: "Risultati pubblicati", valuesLabel: "Valori di Vita Ambiental",
+        heroEyebrow: "Ingegneria · Servizi idrici · Tecnologia", heroTitle: "Ingegneria che trasforma la gestione dell’acqua.",
+        heroCopy: "Soluzioni per l’efficienza operativa, la riduzione delle perdite e un impatto sociale positivo.",
+        heroCta: "Parla con i nostri specialisti", heroSecondary: "Scopri le soluzioni",
+        heroNote: "Impatto sociale positivo attraverso soluzioni di risanamento.",
+        waterServices: "Scopri i servizi di Vita",
+        waterMessage: "Ogni goccia conta. Prendersi cura dell’acqua significa prendersi cura del futuro.",
+        waterReveal: "Mostra il messaggio e anima l’acqua", waterHide: "Nascondi il messaggio e ripeti l’animazione",
+        statWater: "di acqua recuperati", statFamilies: "famiglie supportate con la regolarizzazione e il miglioramento dell’approvvigionamento",
+        statsNote: "Dati pubblicati da Vita Ambiental; periodo di riferimento da confermare.",
+        solutionsEyebrow: "Cosa facciamo", solutionsTitle: "Soluzioni integrate per sistemi più efficienti",
+        solutionsCopy: "Uniamo esperienza sul campo, ingegneria e tecnologia per supportare la gestione dei sistemi idrici e fognari in ogni fase.",
+        casesEyebrow: "Articoli e progetti", casesTitle: "Informazioni come riportate dalle fonti",
+        casesCopy: "Sintesi di articoli di Vita. Ogni testo identifica le aziende citate nella fonte; la sua presenza non significa che Vita abbia realizzato il progetto.",
+        filterAll: "Tutti", filterPerformance: "Performance", filterIot: "IoT", filterInfrastructure: "Infrastrutture",
+        case1Tag: "Consorzio Vitalux, Stemag e Restor · Sabesp", case1Title: "Jardim São Luiz: obiettivo superato del 51%",
+        case1Copy: "L’articolo riferisce che il consorzio Vitalux, Stemag e Restor ha vinto la gara del 2013 per ridurre le perdite e ottimizzare la gestione del settore Jardim São Luiz. La valutazione ha superato del 51% l’obiettivo iniziale di riduzione del volume d’acqua erogato.",
+        caseSource: "Leggi l’articolo su Jardim São Luiz ↗", caseDetails: "Contesto del progetto",
+        case1Details: "Secondo l’articolo, il settore aveva 164.000 allacciamenti e serviva circa 650.000 persone in quattro quartieri. Il contratto è durato 60 mesi: 18 per attuazione e pre-esercizio, sei per la valutazione dei risultati e poi una fase di remunerazione fissa.",
+        case2Tag: "Articolo sui lavori di Sabesp · Jardim Ângela",
+        case2Title: "Modernizzazione dell’approvvigionamento idrico",
+        case2Copy: "L’articolo riferisce che Sabesp ha avviato i lavori nella zona nell’aprile 2019, con un investimento annunciato di 73 milioni di reais. All’epoca, il completamento era previsto per il primo semestre del 2020, con benefici stimati per 380.000 residenti di nove quartieri.",
+        case2Source: "Leggi l’articolo sui lavori di Sabesp ↗",
+        case2Details: "L’articolo elenca Jardim Ângela, Jardim Capela, Alto da Riviera, Parque do Lago, Jardim São Lourenço, Jardim Turquesa, Chácara Santa Maria, Vera Cruz e Jardim Aracati. Non attribuisce i lavori a Vita Ambiental.",
+        case3Tag: "Articolo su Sabesp · IoT", case3Title: "Installazione di 100.000 contatori intelligenti",
+        case3Copy: "Secondo l’articolo, dopo aver testato il sistema, Sabesp ha iniziato a installare 100.000 contatori intelligenti presso i suoi maggiori clienti nella Grande San Paolo, con letture giornaliere da remoto.",
+        case3Details: "L’articolo spiega che l’IoT collega i dispositivi a Internet tramite sensori e software. Descrive un’iniziativa di Sabesp e non attribuisce l’installazione a Vita Ambiental.",
+        case3Source: "Leggi l’articolo sull’iniziativa di Sabesp ↗",
+        case4Tag: "Articolo su Novo Rio Pinheiros · Sabesp", case4Title: "Interventi nel bacino del torrente Ponte Baixa",
+        case4Copy: "L’articolo descrive il programma Novo Rio Pinheiros e riferisce che Sabesp lavorava per migliorare la qualità dell’acqua degli affluenti e convogliare al trattamento le acque reflue di circa 500.000 immobili nella zona sud di San Paolo.",
+        case4Details: "Al momento della pubblicazione, l’articolo indicava l’obiettivo di restituire alla popolazione un fiume pulito entro la fine del 2022. Il bacino comprende quartieri come Jardim Ibirapuera, Jardim Novo Santo Amaro e Piraporinha. L’articolo non attribuisce queste azioni a Vita Ambiental.",
+        case4Source: "Leggi l’articolo su Novo Rio Pinheiros ↗",
+        transparencyCopy: "I documenti pubblici relativi al Consorzio Performance Ângela sono consultabili nel procedimento TC-10739.989.20 presso l’Assemblea Legislativa di San Paolo (ALESP).",
+        transparencyLink: "Consulta il procedimento ufficiale ↗",
+        service1Title: "Riduzione delle perdite idriche", service1Copy: "Controllo attivo delle perdite secondo la metodologia ABENDI, installazione di valvole di riduzione della pressione e ottimizzazione delle reti per ridurre lo spreco fisico d’acqua.",
+        service2Title: "Contrasto alle frodi e regolarizzazione", service2Copy: "Rimozione degli allacciamenti abusivi, regolarizzazione delle reti idriche e fognarie e supporto al recupero dei clienti e dei crediti scaduti.",
+        service3Title: "Misurazione intelligente", service3Copy: "Installazione e sostituzione dei contatori tradizionali con modelli intelligenti che trasmettono le letture da remoto tramite IoT.",
+        service4Title: "Efficienza energetica e infrastrutture", service4Copy: "Modernizzazione e automazione di stazioni di pompaggio, booster e impianti di trattamento delle acque e delle acque reflue per ridurre i consumi elettrici.",
+        service5Title: "Contratti basati sulle prestazioni", service5Copy: "Progetti con obiettivi definiti e monitoraggio dei risultati per allineare investimenti e prestazioni.",
+        service6Title: "Programmi per l’uso razionale dell’acqua (PURA)", service6Copy: "Progetti per risparmiare acqua e gestire i consumi di grandi clienti e aree specifiche.",
+        aboutEyebrow: "Chi è Vita", aboutTitle: "Esperienza che trasforma la gestione in impatto.",
+        aboutAsideTitle: "Oltre dieci anni di attività", aboutAsideCopy: "Ingegneria, acqua ed energia orientate ai risultati e alla responsabilità socio-ambientale.",
+        missionTitle: "La nostra missione", missionCopy: "Promuovere innovazione ed efficienza nei sistemi idrici e di risanamento del Brasile.",
+        valueTrust: "Fiducia", valueRespect: "Rispetto", valueInnovation: "Innovazione",
+        valuePerformance: "Performance", valueResponsibility: "Responsabilità",
+        aboutP1: "Vita Ambiental è nata in seguito alla scissione di Vitalux e opera sul mercato da oltre dieci anni.",
+        aboutP2: "Il suo team riunisce professionisti con esperienza in diversi ambiti dell’ingegneria, in particolare nei progetti basati sulle prestazioni realizzati presso aziende di servizi idrici e di risanamento.",
+        aboutP3: "L’azienda fornisce servizi di ingegneria orientati all’uso efficiente dell’energia, dell’acqua e di altre risorse. Promuove inoltre soluzioni innovative con un impatto sociale positivo, attraverso progetti pionieristici e implementazioni efficaci.",
+        performanceEyebrow: "Il nostro metodo", performanceTitle: "Contratti basati sulle prestazioni e sui risultati",
+        performanceCopy: "Un approccio che organizza l’implementazione, misura i risultati e collega la remunerazione alle condizioni concordate nel contratto.",
+        phase1Title: "Implementazione", phase1Copy: "Realizzazione delle attività e dei miglioramenti previsti entro i tempi definiti per il progetto.",
+        phase2Title: "Valutazione dei risultati", phase2Copy: "Monitoraggio degli indicatori e verifica degli obiettivi stabiliti nel contratto.",
+        phase3Title: "Remunerazione legata ai risultati", phase3Copy: "Un modello contrattuale che può collegare parte del compenso ai risultati misurati.",
+        socialEyebrow: "Seguici", socialTitle: "Ingegneria in movimento",
+        socialCopy: "Scopri gli aggiornamenti sui progetti, i team e le iniziative di Vita Ambiental.",
+        whatsappCta: "Scrivici su WhatsApp ↗", post1: "Incontro con i comuni — Consorzio VP",
+        post2: "Intervento a Sud Mennucci — Consorzio VP", post3: "Cultura organizzativa e servizi igienico-sanitari",
+        post4: "Formazione DCP — Consorzio PV", post5: "Lotto 18 — Vita Ambiental",
+        contactEyebrow: "Parliamone", contactTitle: "La tua attività può essere più efficiente.",
+        contactCopy: "Contatta il team di Vita Ambiental per conoscere le soluzioni di ingegneria per acqua, fognature ed energia.",
+        contactWhatsApp: "WhatsApp: +55 (11) 97231-0726", footerText: "Ingegneria per l’efficienza e un impatto positivo.",
+        contactFormTitle: "Invia un messaggio su WhatsApp", contactName: "Nome", contactEmail: "E-mail (facoltativa)",
+        contactService: "Argomento", contactChoose: "Seleziona un’area", contactMessage: "Come possiamo aiutarti?",
+        contactFormNotice: "Il messaggio sarà preparato su WhatsApp. Potrai rivederlo e decidere se inviarlo.",
+        contactSend: "Continua su WhatsApp ↗", waGreeting: "Ciao, mi chiamo", waEmail: "E-mail",
+        waService: "Argomento", waMessage: "Messaggio",
+        post6: "Vita al 54º Congresso nazionale dei servizi igienico-sanitari",
+        footerLinkedIn: "LinkedIn ↗", footerEthics: "Codice etico (anteprima)",
+        ethicsChannel: "Canale per le segnalazioni ↗"
+      }
+    };
+
+    const uiCopy = {
+      pt: {
+        navHome: "Início", heroTitleFull: "Engenharia que transforma a gestão da água e gera impacto positivo.",
+        featureLoss: "Redução de perdas de água", featureIot: "Tecnologia IoT e monitoramento",
+        featureSanitation: "Saneamento e meio ambiente", featurePerformance: "Projetos de performance",
+        showcaseProjectTitle: "Nossos Projetos de Performance",
+        showcaseProjectCopy: "Resultados reais em diferentes regiões do Brasil.",
+        showcaseEnvironmentTitle: "Compromisso com o meio ambiente",
+        showcaseEnvironmentCopy: "Tecnologia e inovação a serviço da sustentabilidade.",
+        showcaseBrandCopy: "Experiência e inovação para um mundo melhor.",
+        showcaseFuture: "Juntos por um futuro mais sustentável.", showcaseMore: "Saiba mais →"
+      },
+      en: {
+        navHome: "Home", heroTitleFull: "Engineering that transforms water management and creates positive impact.",
+        featureLoss: "Water-loss reduction", featureIot: "IoT technology and monitoring",
+        featureSanitation: "Sanitation and the environment", featurePerformance: "Performance projects",
+        showcaseProjectTitle: "Our Performance Projects",
+        showcaseProjectCopy: "Real results in different regions of Brazil.",
+        showcaseEnvironmentTitle: "Commitment to the environment",
+        showcaseEnvironmentCopy: "Technology and innovation serving sustainability.",
+        showcaseBrandCopy: "Experience and innovation for a better world.",
+        showcaseFuture: "Together for a more sustainable future.", showcaseMore: "Learn more →"
+      },
+      es: {
+        navHome: "Inicio", heroTitleFull: "Ingeniería que transforma la gestión del agua y genera impacto positivo.",
+        featureLoss: "Reducción de pérdidas de agua", featureIot: "Tecnología IoT y monitorización",
+        featureSanitation: "Saneamiento y medio ambiente", featurePerformance: "Proyectos de desempeño",
+        showcaseProjectTitle: "Nuestros proyectos de desempeño",
+        showcaseProjectCopy: "Resultados reales en distintas regiones de Brasil.",
+        showcaseEnvironmentTitle: "Compromiso con el medio ambiente",
+        showcaseEnvironmentCopy: "Tecnología e innovación al servicio de la sostenibilidad.",
+        showcaseBrandCopy: "Experiencia e innovación para un mundo mejor.",
+        showcaseFuture: "Juntos por un futuro más sostenible.", showcaseMore: "Saber más →"
+      },
+      fr: {
+        navHome: "Accueil", heroTitleFull: "L’ingénierie qui transforme la gestion de l’eau et crée un impact positif.",
+        featureLoss: "Réduction des pertes d’eau", featureIot: "Technologie IoT et surveillance",
+        featureSanitation: "Assainissement et environnement", featurePerformance: "Projets de performance",
+        showcaseProjectTitle: "Nos projets de performance",
+        showcaseProjectCopy: "Des résultats concrets dans différentes régions du Brésil.",
+        showcaseEnvironmentTitle: "Engagement pour l’environnement",
+        showcaseEnvironmentCopy: "Technologie et innovation au service de la durabilité.",
+        showcaseBrandCopy: "Expérience et innovation pour un monde meilleur.",
+        showcaseFuture: "Ensemble pour un avenir plus durable.", showcaseMore: "En savoir plus →"
+      },
+      it: {
+        navHome: "Inizio", heroTitleFull: "Ingegneria che trasforma la gestione dell’acqua e genera impatto positivo.",
+        featureLoss: "Riduzione delle perdite idriche", featureIot: "Tecnologia IoT e monitoraggio",
+        featureSanitation: "Servizi idrici e ambiente", featurePerformance: "Progetti basati sui risultati",
+        showcaseProjectTitle: "I nostri progetti di performance",
+        showcaseProjectCopy: "Risultati concreti nelle diverse regioni del Brasile.",
+        showcaseEnvironmentTitle: "Impegno per l’ambiente",
+        showcaseEnvironmentCopy: "Tecnologia e innovazione al servizio della sostenibilità.",
+        showcaseBrandCopy: "Esperienza e innovazione per un mondo migliore.",
+        showcaseFuture: "Insieme per un futuro più sostenibile.", showcaseMore: "Scopri di più →"
+      }
+    };
+
+    const languageSelect = document.querySelector("#language");
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navWrap = document.querySelector("#site-nav");
+    const filterButtons = document.querySelectorAll(".case-filter");
+    const caseCards = document.querySelectorAll("[data-case-category]");
+    const waterMessage = document.querySelector("#water-message");
+    const waterTrigger = document.querySelector(".hero-water-trigger");
+    const waterMotion = document.querySelector(".hero-water-motion");
+    const preloader = document.querySelector(".vita-preloader");
+    const heroVideo = document.querySelector(".hero-video");
+
+    function setLanguage(language) {
+      const selectedCopy = {
+        ...(uiCopy.pt),
+        ...(uiCopy[language] || {}),
+        ...(copy[language] || copy.pt)
+      };
+      document.documentElement.lang = language === "pt" ? "pt-BR" : language;
+      document.title = selectedCopy.pageTitle;
+      document.querySelector('meta[name="description"]').content = selectedCopy.metaDescription;
+      document.querySelectorAll("[data-i18n]").forEach((element) => {
+        const key = element.dataset.i18n;
+        if (selectedCopy[key]) element.textContent = selectedCopy[key];
+      });
+      document.querySelector(".case-filters").setAttribute("aria-label", selectedCopy.filterGroup);
+      document.querySelector(".stats").setAttribute("aria-label", selectedCopy.resultsLabel);
+      document.querySelector(".brand-values").setAttribute("aria-label", selectedCopy.valuesLabel);
+      languageSelect.setAttribute("aria-label", selectedCopy.languageLabel);
+      menuToggle.setAttribute("aria-label", navWrap.classList.contains("is-open") ? selectedCopy.closeMenu : selectedCopy.openMenu);
+      const waterLabelKey = waterTrigger.getAttribute("aria-expanded") === "true" ? "waterHide" : "waterReveal";
+      waterTrigger.setAttribute("aria-label", selectedCopy[waterLabelKey]);
+      waterTrigger.querySelector(".sr-only").textContent = selectedCopy[waterLabelKey];
+      languageSelect.value = language;
+    }
+
+    languageSelect.addEventListener("change", (event) => {
+      const language = event.target.value;
+      try {
+        localStorage.setItem("vita-language", language);
+      } catch (_) {}
+      setLanguage(language);
+    });
+    waterTrigger.addEventListener("click", () => {
+      const isRevealed = waterTrigger.getAttribute("aria-expanded") !== "true";
+      const selectedCopy = copy[languageSelect.value] || copy.pt;
+      const labelKey = isRevealed ? "waterHide" : "waterReveal";
+      waterMessage.classList.toggle("is-visible", isRevealed);
+      waterMessage.setAttribute("aria-hidden", String(!isRevealed));
+      waterTrigger.setAttribute("aria-expanded", String(isRevealed));
+      waterTrigger.setAttribute("aria-label", selectedCopy[labelKey]);
+      waterTrigger.querySelector(".sr-only").textContent = selectedCopy[labelKey];
+      waterMotion.classList.remove("is-rippling");
+      void waterMotion.offsetWidth;
+      waterMotion.classList.add("is-rippling");
+    });
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const selectedFilter = button.dataset.filter;
+        filterButtons.forEach((filterButton) => {
+          filterButton.setAttribute("aria-pressed", String(filterButton === button));
+        });
+        caseCards.forEach((card) => {
+          card.hidden = selectedFilter !== "all" && card.dataset.caseCategory !== selectedFilter;
+        });
+      });
+    });
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navWrap.classList.toggle("is-open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      const selectedCopy = copy[languageSelect.value] || copy.pt;
+      menuToggle.setAttribute("aria-label", isOpen ? selectedCopy.closeMenu : selectedCopy.openMenu);
+    });
+    navWrap.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navWrap.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        const selectedCopy = copy[languageSelect.value] || copy.pt;
+        menuToggle.setAttribute("aria-label", selectedCopy.openMenu);
+      });
+    });
+    document.querySelector("#contact-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const fields = new FormData(form);
+      const selectedCopy = copy[languageSelect.value] || copy.pt;
+      const status = document.querySelector("#contact-status");
+      const language = languageSelect.value;
+      const messages = {
+        pt: { success: "WhatsApp aberto em uma nova aba. Revise a mensagem antes de enviá-la.", error: "Não foi possível abrir o WhatsApp. Permita novas abas e tente novamente.", invalid: "Preencha os campos obrigatórios corretamente." },
+        en: { success: "WhatsApp opened in a new tab. Please review the message before sending.", error: "WhatsApp could not be opened. Allow pop-ups and try again.", invalid: "Please complete the required fields correctly." },
+        es: { success: "WhatsApp se abrió en una nueva pestaña. Revisa el mensaje antes de enviarlo.", error: "No fue posible abrir WhatsApp. Permite ventanas emergentes y vuelve a intentarlo.", invalid: "Completa correctamente los campos obligatorios." }
+      };
+      const localizedMessages = messages[language] || messages.pt;
+
+      if (fields.get("website")) return;
+      if (!form.checkValidity()) {
+        status.textContent = localizedMessages.invalid;
+        status.className = "form-status is-error";
+        form.reportValidity();
+        return;
+      }
+
+      const name = String(fields.get("name") || "").trim().replace(/[\r\n]/g, " ").slice(0, 80);
+      const email = String(fields.get("email") || "").trim().replace(/[\r\n]/g, " ").slice(0, 120);
+      const userMessage = String(fields.get("message") || "").trim().replace(/[\r\n]+/g, " ").slice(0, 800);
+      const service = String(form.elements.service.selectedOptions[0].textContent).trim();
+      const message = [
+        `${selectedCopy.waGreeting} ${name}.`,
+        email ? `${selectedCopy.waEmail}: ${email}` : "",
+        `${selectedCopy.waService}: ${service}`,
+        `${selectedCopy.waMessage}: ${userMessage}`
+      ].filter(Boolean).join("\n");
+      const popup = window.open(`https://wa.me/5511972310726?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+      if (popup) {
+        status.textContent = localizedMessages.success;
+        status.className = "form-status is-success";
+      } else {
+        status.textContent = localizedMessages.error;
+        status.className = "form-status is-error";
+      }
+    });
+    const preloaderStartedAt = performance.now();
+    let preloaderLoadComplete = false;
+    let preloaderRemoved = false;
+
+    const removePreloader = () => {
+      if (preloaderRemoved) return;
+      preloaderRemoved = true;
+      document.body.classList.remove("is-loading");
+      preloader.classList.add("is-leaving");
+      window.setTimeout(() => preloader.remove(), 700);
+    };
+
+    const requestPreloaderExit = () => {
+      if (preloaderLoadComplete) return;
+      preloaderLoadComplete = true;
+      const elapsed = performance.now() - preloaderStartedAt;
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const remaining = reducedMotion ? 0 : Math.max(0, 900 - elapsed);
+      window.setTimeout(removePreloader, remaining);
+    };
+
+    if (document.readyState === "complete") {
+      requestPreloaderExit();
+    } else {
+      window.addEventListener("load", requestPreloaderExit, { once: true });
+    }
+
+    // Absolute safety timeout: the page remains usable even on slow or unavailable assets.
+    window.setTimeout(requestPreloaderExit, 3500);
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      heroVideo.pause();
+    }
+
+    const revealElements = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.12 });
+      revealElements.forEach((element) => revealObserver.observe(element));
+    } else {
+      revealElements.forEach((element) => element.classList.add("is-visible"));
+    }
+
+    const counterElements = document.querySelectorAll("[data-counter]");
+    const animateCounter = (element) => {
+      const target = Number(element.dataset.counter);
+      const prefix = element.dataset.prefix || "";
+      const suffix = element.dataset.suffix || "";
+      const duration = 1100;
+      const start = performance.now();
+      const step = (now) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const value = Math.round(target * eased);
+        if (target >= 1000000) {
+          element.textContent = `${prefix}${value >= 1000000 ? "1" : "0"}${suffix}`;
+        } else {
+          element.textContent = `${prefix}${Math.round(value / 1000)} mil`;
+        }
+        if (progress < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const counterObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          animateCounter(entry.target);
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.6 });
+      counterElements.forEach((element) => counterObserver.observe(element));
+    } else {
+      counterElements.forEach((element) => {
+        const target = Number(element.dataset.counter);
+        element.textContent = `${element.dataset.prefix || ""}${target >= 1000000 ? "1 milhão" : "20 mil"}${target >= 1000000 ? " m³" : ""}`;
+      });
+    }
+
+    let initialLanguage = "pt";
+    try {
+      initialLanguage = localStorage.getItem("vita-language") || "pt";
+    } catch (_) {}
+    if (!copy[initialLanguage]) initialLanguage = "pt";
+    setLanguage(initialLanguage);
+  </script>
+</body>
+</html>
